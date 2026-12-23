@@ -1,0 +1,24 @@
+# Default Martin configuration of the magda-region-tiles image.
+# The Helm chart replaces it with one rendered from its values.
+listen_addresses: 0.0.0.0:3000
+web_ui: disable
+cors: false
+on_invalid: abort
+preferred_encoding: gzip
+convert_to_mlt: disabled
+worker_processes: 2
+cache_control: "public, max-age=86400"
+cache:
+  size_mb: 0
+pmtiles:
+  directory_cache:
+    size_mb: 8
+  sources:
+    STE_2021: /data/STE_2021.pmtiles
+    SA1_2021: /data/SA1_2021.pmtiles
+    SA2_2021: /data/SA2_2021.pmtiles
+    SA3_2021: /data/SA3_2021.pmtiles
+    SA4_2021: /data/SA4_2021.pmtiles
+    LGA_2023: /data/LGA_2023.pmtiles
+    ELB_2021: /data/ELB_2021.pmtiles
+    POA_2021: /data/POA_2021.pmtiles

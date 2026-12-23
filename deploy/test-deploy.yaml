@@ -1,0 +1,14 @@
+# Values used by `yarn helm-lint` to render every optional template.
+replicas: 2
+podDisruptionBudget:
+  enabled: true
+sources:
+  STE_2021: /data/STE_2021.pmtiles
+  CUSTOM_LAYER: /custom/custom.mbtiles
+extraVolumes:
+  - name: custom
+    emptyDir: {}
+extraVolumeMounts:
+  - name: custom
+    mountPath: /custom
+    readOnly: true

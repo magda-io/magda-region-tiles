@@ -1,0 +1,161 @@
+# magda-region-tiles
+
+![CI Workflow](https://github.com/magda-io/magda-region-tiles/actions/workflows/main.yml/badge.svg?branch=main) [![Release](https://img.shields.io/github/release/magda-io/magda-region-tiles.svg)](https://github.com/magda-io/magda-region-tiles/releases)
+
+A small, read-only vector tile service for [MAGDA](https://github.com/magda-io/magda)'s region search filter. It runs [Martin](https://maplibre.org/martin/) with the eight Australian region boundary layers bundled in the image as [PMTiles](https://docs.protomaps.com/pmtiles/) archives, so a MAGDA deployment no longer needs the shared `https://tiles.magda.io` bucket.
+
+- No database, cloud credentials, persistent volume, tile generation or internet access at runtime.
+- Non-root, read-only root filesystem, no service account token. `linux/amd64` and `linux/arm64` images.
+- The tiles are the original tiles, repacked without re-tiling: every tile is byte-for-byte identical to the one served from `tiles.magda.io` once the gzip transfer encoding is removed (checked in CI for all 1,123,298 tiles).
+
+The design and the benchmark behind the choice of Martin + PMTiles are in MAGDA's [region tiles design](https://github.com/magda-io/magda/blob/next/docs/design/region-tiles-design.md) and in [bench/RESULTS.md](./bench/RESULTS.md).
+
+## Bundled region layers
+
+| Source ID / MVT layer | Region | Region ID property | Name property | Publisher |
+| --- | --- | --- | --- | --- |
+| `STE_2021` | States and Territories 2021 | `STATE_CODE_2021` | `STATE_NAME_2021` | ABS |
+| `SA1_2021` | Statistical Area Level 1 2021 | `SA1_CODE_2021` | `SA1_CODE_2021` | ABS |
+| `SA2_2021` | Statistical Area Level 2 2021 | `SA2_CODE_2021` | `SA2_NAME_2021` | ABS |
+| `SA3_2021` | Statistical Area Level 3 2021 | `SA3_CODE_2021` | `SA3_NAME_2021` | ABS |
+| `SA4_2021` | Statistical Area Level 4 2021 | `SA4_CODE_2021` | `SA4_NAME_2021` | ABS |
+| `LGA_2023` | Local Government Areas 2023 | `LGA_CODE_2023` | `LGA_NAME_2023` | ABS |
+| `ELB_2021` | Commonwealth Electoral Divisions 2021 | `Elect_div` | `Elect_div` | AEC |
+| `POA_2021` | Postal Areas 2021 | `POA_CODE_2021` | `POA_CODE_2021` | ABS |
+
+All layers use XYZ (Web Mercator) tile coordinates with zoom levels 0–12. Counts, checksums, property types and archive details are in [data/manifest.json](./data/manifest.json); licences and attribution in [DATA_LICENSES.md](./DATA_LICENSES.md).
+
+## HTTP interface
+
+| Request | Response |
+| --- | --- |
+| `GET /{sourceID}/{z}/{x}/{y}` | The MVT tile (`application/x-protobuf`). Gzipped (`Content-Encoding: gzip`) when the client accepts gzip, otherwise uncompressed. `Cache-Control: public, max-age=86400`, `ETag`, `Vary: Accept-Encoding`; `If-None-Match` gives `304`. `HEAD` is supported. |
+| A tile inside a layer's grid that holds no boundaries (e.g. ocean) | `204 No Content`. MAGDA's map client draws nothing for it. |
+| Zoom above 12, coordinates outside the grid, unknown source | `404` |
+| `POST`, `PUT`, `DELETE`, ... | `405` |
+| `GET /{sourceID}` | TileJSON of the source. Its tile URLs are built from the request's `Host` / `X-Forwarded-*` headers: keep it cluster-internal unless your proxy sets them |
+| `GET /health`, `/catalog`, `/_/metrics` | Health check, source list, Prometheus metrics: keep them cluster-internal |
+
+Tile URLs have no `.pbf` suffix (`/SA2_2021/12/3766/2459`); MAGDA's client doesn't depend on it.
+
+**Expose only the source prefixes.** Martin's operational endpoints listen on the same port, so route only `/{sourceID}/...` paths to the service from outside the cluster. MAGDA's gateway does this with one route per source (see below). End each route's target with a slash (`.../SA2_2021/`): a request for just the source then gets `404` instead of the TileJSON, which would show the cluster-internal service URL.
+
+## Using with MAGDA
+
+### MAGDA v8 and later
+
+`magda-core` includes this chart as a dependency, enabled by default (`global.regionTiles.enabled`), and its gateway serves the tiles at `/api/v0/region-tiles/{sourceID}/{z}/{x}/{y}` on the deployment's own origin. Nothing else is needed. See MAGDA's migration notes to opt out or to use an external tile server.
+
+### Older MAGDA releases (standalone install)
+
+Releases that support `search-api.appConfig.regionMapping` and `gateway.additionalRoutes` can use this service without upgrading MAGDA:
+
+1. Install the chart in the MAGDA namespace:
+
+   ```bash
+   helm upgrade --install region-tiles oci://ghcr.io/magda-io/charts/magda-region-tiles \
+     --version <version> -n <magda-namespace>
+   ```
+
+2. Add one gateway route per source to your MAGDA values. Only the source prefixes are exposed:
+
+   ```yaml
+   gateway:
+     additionalRoutes:
+       region-tiles/STE_2021: { to: http://region-tiles:3000/STE_2021/, methods: [get], auth: false, statusCheck: false }
+       region-tiles/SA1_2021: { to: http://region-tiles:3000/SA1_2021/, methods: [get], auth: false, statusCheck: false }
+       region-tiles/SA2_2021: { to: http://region-tiles:3000/SA2_2021/, methods: [get], auth: false, statusCheck: false }
+       region-tiles/SA3_2021: { to: http://region-tiles:3000/SA3_2021/, methods: [get], auth: false, statusCheck: false }
+       region-tiles/SA4_2021: { to: http://region-tiles:3000/SA4_2021/, methods: [get], auth: false, statusCheck: false }
+       region-tiles/LGA_2023: { to: http://region-tiles:3000/LGA_2023/, methods: [get], auth: false, statusCheck: false }
+       region-tiles/ELB_2021: { to: http://region-tiles:3000/ELB_2021/, methods: [get], auth: false, statusCheck: false }
+       region-tiles/POA_2021: { to: http://region-tiles:3000/POA_2021/, methods: [get], auth: false, statusCheck: false }
+   ```
+
+   If your deployment sets a complete `gateway.routes` list instead, add these entries to that list.
+
+3. Point the region mapping at the new URLs. The search API returns a configured `regionMapping` instead of its built-in one (it doesn't merge them), so supply the **complete** mapping that matches your release, with only the `server` templates changed. For example, from the release's `magda-search-api/src/main/resources/regionMapping.json`:
+
+   ```bash
+   jq --arg base '/api/v0/region-tiles' '
+     .regionWmsMap |= with_entries(.value.server = ($base + "/" + .value.layerName + "/{z}/{x}/{y}"))
+     | {"search-api": {"appConfig": {"regionMapping": .}}}
+   ' regionMapping.json > region-tiles-values.json
+   ```
+
+   Use `region-tiles-values.json` as an extra values file. A deployment served under a sub-path uses that path as the prefix (`/my-path/api/v0/region-tiles`); clients older than MAGDA v8 that load the mapping from a different origin need an absolute URL. A mapping that still uses the pre-v4.1 `FID_*` layers needs those legacy tiles, which this service doesn't bundle.
+
+4. Check the region filter (all region types, selection, highlighting, results), then remove `https://tiles.magda.io` from `connectSrc` of the gateway's CSP.
+
+To roll back, pin the previous image/chart version, or restore the previous mapping while the public bucket still exists.
+
+### Custom archives
+
+Mount your own `.pmtiles` or `.mbtiles` archives read-only and list them in `sources` (each source ID is also the MVT layer name the region mapping refers to). The `-slim` image tag has no bundled data. For example:
+
+```yaml
+image:
+  tag: <version>-slim
+sources:
+  STE_2021: null # remove the bundled sources you don't serve
+  # ...
+  MY_REGIONS: /custom/my-regions.pmtiles
+extraVolumes:
+  - name: custom
+    persistentVolumeClaim: { claimName: my-region-tiles, readOnly: true }
+extraVolumeMounts:
+  - { name: custom, mountPath: /custom, readOnly: true }
+readinessProbe:
+  httpGet: { path: /MY_REGIONS/0/0/0, port: http }
+```
+
+Martin refuses to start when a listed archive is missing or unreadable, so a bad mount shows up as a failed rollout. Spatial search on custom regions also needs matching region index sources (`indexer.appConfig.regionSources`) in MAGDA.
+
+## Resources
+
+Measured with the bundled tiles (details in [bench/RESULTS.md](./bench/RESULTS.md)): about 20 MiB of memory when idle and 30–50 MiB under load, and 0.05–0.1 ms of CPU per tile. Behind MAGDA's gateway there's no difference from serving the same tiles as static files with NGINX. The data adds 324 MB in 9 files to a node, where the same tiles as static files take 4.9 GB and 1.13 million inodes. The kernel page cache of the archives counts towards the pod's memory but can be reclaimed.
+
+{{ template "chart.maintainersSection" . }}
+
+{{ template "chart.requirementsSection" . }}
+
+{{ template "chart.valuesHeader" . }}
+
+{{ template "chart.valuesTable" . }}
+
+## Tile data
+
+The archives aren't stored in Git. Each data version is a `data-v<version>` GitHub release holding the eight archives, `manifest.json` and `SHA256SUMS`; the image build downloads them and checks them against [data/SHA256SUMS](./data/SHA256SUMS).
+
+### Packing the existing tiles
+
+The 2021/2023 tiles were made by [boundary-tiles](https://github.com/magda-io/boundary-tiles/tree/magda) (`config-magda.json5`, tippecanoe v2.55.0) as a static tree of uncompressed `.pbf` files. [scripts/build_archives.sh](./scripts/build_archives.sh) packs such a tree without changing any tile:
+
+```bash
+# needs python3 and pmtiles v1.31.2 (https://github.com/protomaps/go-pmtiles/releases)
+scripts/build_archives.sh /path/to/boundary-tiles/mbtiles build/release
+```
+
+1. `inventory.py` records every tile (coordinates, size, sha256), the counts per zoom, the property schema of a decoded sample and a digest of the whole tile set.
+2. `import_existing_tiles.py` writes each layer to an MBTiles file: gzip level 9, TMS rows (`tile_row = 2^z - 1 - y`), metadata from tippecanoe's `metadata.json` plus attribution. Every tile is checked against the inventory as it's read.
+3. `pmtiles convert` (v1.31.2) turns each MBTiles file into a PMTiles archive. It stores identical tiles once: 80% of the tiles repeat another one, mostly the inside of a large region.
+4. `validate_tiles.py` reads every tile of every archive back, converts the coordinates to XYZ, removes the gzip encoding and compares it with the inventory: no tile may be missing, extra or different.
+5. `make_manifest.py` writes `manifest.json`.
+
+To publish a new data version: update `dataVersion` in [config/tilesets.json](./config/tilesets.json), run the script, copy `manifest.json` and `SHA256SUMS` into `data/`, create the `data-v<version>` release with the archives, `manifest.json` and `SHA256SUMS`, and update `DATA_VERSION` in the Dockerfile.
+
+### Generating new tiles
+
+New boundary vintages are generated with boundary-tiles and must be coordinated with MAGDA's region index (`magda-regions`, `regionSources`, the index version). Ask tippecanoe for an archive directly (`-o <layer>.mbtiles`, tile compression on) instead of a directory, keep the other options (`--no-tile-size-limit --simplify-only-low-zooms --full-detail=20 -Z0 -z12`), and pin GDAL, tippecanoe and the source files. Then convert to PMTiles, validate and publish as above.
+
+## Development
+
+```bash
+python3 tests/unit/test_scripts.py                              # script tests (pmtiles CLI on PATH for the PMTiles test)
+docker build --build-arg DATA_SOURCE=local --build-context localdata=build/release/pmtiles -t magda-region-tiles:dev .
+docker run --rm -p 3000:3000 magda-region-tiles:dev
+BASE_URL=http://127.0.0.1:3000 python3 tests/integration/test_http.py
+yarn helm-lint && yarn helm-docs
+```
+
+The benchmark harness (NGINX, Martin + MBTiles and Martin + PMTiles prototypes, k6 scenarios, image cost on a clean node) is in [bench/](./bench/).
