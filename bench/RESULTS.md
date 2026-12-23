@@ -1,6 +1,6 @@
 # Benchmark results and decision
 
-Run on 23 December 2026 with the original tile set (all eight layers). The harness and the steps to repeat it are in [README.md](./README.md).
+Run on 23 December 2026 with the original tile set (all eight layers). That set had the electoral layer `ELB_2021`, which was later replaced by `CED_2021`: about the same size (21 MB instead of 18 MB as PMTiles), so the results still apply. The harness and the steps to repeat it are in [README.md](./README.md).
 
 **Decision: Martin 2.1.0 + PMTiles**, no tile cache, an 8 MB PMTiles directory cache, 2 workers, one replica; requests 25m CPU / 64Mi memory, memory limit 256Mi, no CPU limit.
 

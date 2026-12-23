@@ -6,7 +6,8 @@ A small, read-only vector tile service for [MAGDA](https://github.com/magda-io/m
 
 - No database, cloud credentials, persistent volume, tile generation or internet access at runtime.
 - Non-root, read-only root filesystem, no service account token. `linux/amd64` and `linux/arm64` images.
-- The tiles are the original tiles, repacked without re-tiling: every tile is byte-for-byte identical to the one served from `tiles.magda.io` once the gzip transfer encoding is removed (checked in CI for all 1,123,298 tiles).
+- Seven of the layers are the original tiles of `tiles.magda.io`, repacked without re-tiling: every tile is byte-for-byte identical once the gzip transfer encoding is removed. The electoral divisions (`CED_2021`) are new: they come from the ABS, where `tiles.magda.io` has an AEC-sourced `ELB_2021`.
+- The code is Apache 2.0. The bundled boundaries are ABS data under CC BY 4.0: see [DATA_LICENSES.md](./DATA_LICENSES.md) for the credit to give when you share or display them.
 
 The design and the benchmark behind the choice of Martin + PMTiles are in MAGDA's [region tiles design](https://github.com/magda-io/magda/blob/next/docs/design/region-tiles-design.md) and in [bench/RESULTS.md](./bench/RESULTS.md).
 
@@ -20,7 +21,7 @@ The design and the benchmark behind the choice of Martin + PMTiles are in MAGDA'
 | `SA3_2021` | Statistical Area Level 3 2021 | `SA3_CODE_2021` | `SA3_NAME_2021` | ABS |
 | `SA4_2021` | Statistical Area Level 4 2021 | `SA4_CODE_2021` | `SA4_NAME_2021` | ABS |
 | `LGA_2023` | Local Government Areas 2023 | `LGA_CODE_2023` | `LGA_NAME_2023` | ABS |
-| `ELB_2021` | Commonwealth Electoral Divisions 2021 | `Elect_div` | `Elect_div` | AEC |
+| `CED_2021` | Commonwealth Electoral Divisions 2021 | `CED_NAME_2021` | `CED_NAME_2021` | ABS |
 | `POA_2021` | Postal Areas 2021 | `POA_CODE_2021` | `POA_CODE_2021` | ABS |
 
 All layers use XYZ (Web Mercator) tile coordinates with zoom levels 0–12. Counts, checksums, property types and archive details are in [data/manifest.json](./data/manifest.json); licences and attribution in [DATA_LICENSES.md](./DATA_LICENSES.md).
@@ -68,22 +69,28 @@ Releases that support `search-api.appConfig.regionMapping` and `gateway.addition
        region-tiles/SA3_2021: { to: http://region-tiles:3000/SA3_2021/, methods: [get], auth: false, statusCheck: false }
        region-tiles/SA4_2021: { to: http://region-tiles:3000/SA4_2021/, methods: [get], auth: false, statusCheck: false }
        region-tiles/LGA_2023: { to: http://region-tiles:3000/LGA_2023/, methods: [get], auth: false, statusCheck: false }
-       region-tiles/ELB_2021: { to: http://region-tiles:3000/ELB_2021/, methods: [get], auth: false, statusCheck: false }
+       region-tiles/CED_2021: { to: http://region-tiles:3000/CED_2021/, methods: [get], auth: false, statusCheck: false }
        region-tiles/POA_2021: { to: http://region-tiles:3000/POA_2021/, methods: [get], auth: false, statusCheck: false }
    ```
 
    If your deployment sets a complete `gateway.routes` list instead, add these entries to that list.
 
-3. Point the region mapping at the new URLs. The search API returns a configured `regionMapping` instead of its built-in one (it doesn't merge them), so supply the **complete** mapping that matches your release, with only the `server` templates changed. For example, from the release's `magda-search-api/src/main/resources/regionMapping.json`:
+3. Point the region mapping at the new URLs. The search API returns a configured `regionMapping` instead of its built-in one (it doesn't merge them), so supply the **complete** mapping that matches your release, with the `server` templates changed. The electoral layer also needs the new layer and property names. For example, from the release's `magda-search-api/src/main/resources/regionMapping.json`:
 
    ```bash
    jq --arg base '/api/v0/region-tiles' '
      .regionWmsMap |= with_entries(.value.server = ($base + "/" + .value.layerName + "/{z}/{x}/{y}"))
+     | .regionWmsMap.ELB |= (.layerName = "CED_2021" | .server = ($base + "/CED_2021/{z}/{x}/{y}")
+         | .regionProp = "CED_NAME_2021" | .nameProp = "CED_NAME_2021")
      | {"search-api": {"appConfig": {"regionMapping": .}}}
    ' regionMapping.json > region-tiles-values.json
    ```
 
    Use `region-tiles-values.json` as an extra values file. A deployment served under a sub-path uses that path as the prefix (`/my-path/api/v0/region-tiles`); clients older than MAGDA v8 that load the mapping from a different origin need an absolute URL. A mapping that still uses the pre-v4.1 `FID_*` layers needs those legacy tiles, which this service doesn't bundle.
+
+   The region filter keeps using your release's region index. Its electoral divisions have the same names, so selecting them works, but it holds the AEC boundaries: near an edge, the results can differ slightly from the map.
+
+   Web clients older than v8 don't show the credit for the boundaries on the map, so give it elsewhere on your site, e.g. in the footer (see [DATA_LICENSES.md](./DATA_LICENSES.md)).
 
 4. Check the region filter (all region types, selection, highlighting, results), then remove `https://tiles.magda.io` from `connectSrc` of the gateway's CSP.
 
@@ -113,7 +120,7 @@ Martin refuses to start when a listed archive is missing or unreadable, so a bad
 
 ## Resources
 
-Measured with the bundled tiles (details in [bench/RESULTS.md](./bench/RESULTS.md)): about 20 MiB of memory when idle and 30–50 MiB under load, and 0.05–0.1 ms of CPU per tile. Behind MAGDA's gateway there's no difference from serving the same tiles as static files with NGINX. The data adds 324 MB in 9 files to a node, where the same tiles as static files take 4.9 GB and 1.13 million inodes. The kernel page cache of the archives counts towards the pod's memory but can be reclaimed.
+Measured with the bundled tiles (details in [bench/RESULTS.md](./bench/RESULTS.md)): about 20 MiB of memory when idle and 30–50 MiB under load, and 0.05–0.1 ms of CPU per tile. Behind MAGDA's gateway there's no difference from serving the same tiles as static files with NGINX. The data adds 327 MB in a few files to a node, where the same tiles as static files take 4.9 GB and 1.13 million inodes. The kernel page cache of the archives counts towards the pod's memory but can be reclaimed.
 
 ## Requirements
 
@@ -164,7 +171,7 @@ Kubernetes: `>= 1.21.0`
 | priorityClassName | string | `"magda-9"` |  |
 | readinessProbe | object | `{"failureThreshold":3,"httpGet":{"path":"/STE_2021/0/0/0","port":"http"},"periodSeconds":10,"timeoutSeconds":2}` | Readiness probe. The default requests a real tile, so the pod is only ready when the archive can be read. Change the path if you replace the default sources. |
 | replicas | int | `1` | Number of replicas. Replicas are stateless and serve identical content. |
-| resources | object | `{"limits":{"memory":"256Mi"},"requests":{"cpu":"25m","memory":"64Mi"}}` | Resources of the Martin container. Measured on the bundled tiles (see bench/RESULTS.md): idle ~20 MiB anonymous memory, up to ~50 MiB under load; about 0.05-0.1 ms of CPU per tile. The kernel page cache of the archives (up to their 324 MB total) is charged to the pod but is reclaimable. |
+| resources | object | `{"limits":{"memory":"256Mi"},"requests":{"cpu":"25m","memory":"64Mi"}}` | Resources of the Martin container. Measured on the bundled tiles (see bench/RESULTS.md): idle ~20 MiB anonymous memory, up to ~50 MiB under load; about 0.05-0.1 ms of CPU per tile. The kernel page cache of the archives (up to their 327 MB total) is charged to the pod but is reclaimable. |
 | securityContext.allowPrivilegeEscalation | bool | `false` |  |
 | securityContext.capabilities.drop[0] | string | `"ALL"` |  |
 | securityContext.readOnlyRootFilesystem | bool | `true` |  |
@@ -193,11 +200,13 @@ The archives aren't stored in Git. Each data version is a `data-v<version>` GitH
 
 ### Packing the existing tiles
 
-The 2021/2023 tiles were made by [boundary-tiles](https://github.com/magda-io/boundary-tiles/tree/magda) (`config-magda.json5`, tippecanoe v2.55.0) as a static tree of uncompressed `.pbf` files. [scripts/build_archives.sh](./scripts/build_archives.sh) packs such a tree without changing any tile:
+All layers except `CED_2021` were made by [boundary-tiles](https://github.com/magda-io/boundary-tiles/tree/magda) (`config-magda.json5`, tippecanoe v2.55.0) as a static tree of uncompressed `.pbf` files. [scripts/build_archives.sh](./scripts/build_archives.sh) packs such a tree without changing any tile:
 
 ```bash
 # needs python3 and pmtiles v1.31.2 (https://github.com/protomaps/go-pmtiles/releases)
-scripts/build_archives.sh /path/to/boundary-tiles/mbtiles build/release
+scripts/build_archives.sh /path/to/static-tiles build/release
+# or only some layers, when build/release already holds the others:
+scripts/build_archives.sh /path/to/static-tiles build/release CED_2021
 ```
 
 1. `inventory.py` records every tile (coordinates, size, sha256), the counts per zoom, the property schema of a decoded sample and a digest of the whole tile set.
@@ -208,9 +217,18 @@ scripts/build_archives.sh /path/to/boundary-tiles/mbtiles build/release
 
 To publish a new data version: update `dataVersion` in [config/tilesets.json](./config/tilesets.json), run the script, copy `manifest.json` and `SHA256SUMS` into `data/`, create the `data-v<version>` release with the archives, `manifest.json` and `SHA256SUMS`, and update `DATA_VERSION` in the Dockerfile.
 
-### Generating new tiles
+### Generating a layer
 
-New boundary vintages are generated with boundary-tiles and must be coordinated with MAGDA's region index (`magda-regions`, `regionSources`, the index version). Ask tippecanoe for an archive directly (`-o <layer>.mbtiles`, tile compression on) instead of a directory, keep the other options (`--no-tile-size-limit --simplify-only-low-zooms --full-detail=20 -Z0 -z12`), and pin GDAL, tippecanoe and the source files. Then convert to PMTiles, validate and publish as above.
+[scripts/generate](./scripts/generate) makes a layer from an ABS GeoPackage with pinned GDAL and tippecanoe versions. It repeats the steps and options of boundary-tiles: run on `LGA_2023`, it gives the original 139,788 tiles and the original region file byte for byte. `CED_2021` was made with it:
+
+```bash
+docker build -t region-tilegen scripts/generate
+docker run --rm -v "$PWD/src:/src:ro" -v "$PWD/build/generated:/out" region-tilegen \
+  /src/ASGS_Ed3_Non_ABS_Structures_GDA2020_updated_2023.zip CED_2021_AUST_GDA2020 CED_2021 /out
+scripts/build_archives.sh build/generated/tiles build/release CED_2021
+```
+
+It also writes `regions/<LAYER>.ndjson`, the file MAGDA's region index loads from a [magda-regions](https://github.com/magda-io/magda-regions) release. The tiles and the region index must come from the same boundaries, so release both together and bump the region index version in MAGDA.
 
 ## Development
 

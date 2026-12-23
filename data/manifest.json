@@ -4,7 +4,7 @@
   "generator": "boundary-tiles (magda branch, config-magda.json5) with tippecanoe v2.55.0",
   "tools": {
     "pmtiles": "1.31.2",
-    "import_existing_tiles": "66f9e8c"
+    "import_existing_tiles": "fcea795"
   },
   "sources": {
     "STE_2021": {
@@ -1381,142 +1381,143 @@
         "unique_tiles": 32392
       }
     },
-    "ELB_2021": {
-      "description": "Commonwealth Electoral Divisions as at 2 August 2021 (AEC)",
-      "boundaryVersion": "Commonwealth electoral divisions as at 2 August 2021",
-      "regionProp": "Elect_div",
-      "nameProp": "Elect_div",
-      "publisher": "Australian Electoral Commission",
-      "licence": "CC-BY-4.0 (to be confirmed for this dataset)",
-      "attribution": "© Commonwealth of Australia (Australian Electoral Commission)",
+    "CED_2021": {
+      "description": "Commonwealth Electoral Divisions 2021 (ABS)",
+      "boundaryVersion": "ASGS Edition 3 Non ABS Structures (updated 2023)",
+      "generator": "scripts/generate/generate_layer.sh (the boundary-tiles steps) with GDAL 3.9.0 and tippecanoe v2.55.0",
+      "regionProp": "CED_NAME_2021",
+      "nameProp": "CED_NAME_2021",
+      "publisher": "Australian Bureau of Statistics",
+      "licence": "CC-BY-4.0",
+      "attribution": "© Australian Bureau of Statistics, ASGS Edition 3, CC BY 4.0",
       "scheme": "xyz",
       "crs": "EPSG:3857",
       "minZoom": 0,
       "maxZoom": 12,
-      "mvtLayer": "ELB_2021",
+      "mvtLayer": "CED_2021",
       "original": {
         "format": "static XYZ tree <z>/<x>/<y>.pbf, uncompressed MVT",
-        "tiles": 144782,
-        "tile_bytes": 48016159,
-        "allocated_bytes_on_source_disk": 599109632,
-        "tiles_tsv_sha256": "cc6c04370ed060cfc9a9fbc0636b3c8ec3801189289ad5b5e9165a85673326df",
+        "tiles": 139788,
+        "tile_bytes": 66943786,
+        "allocated_bytes_on_source_disk": 580378624,
+        "tiles_tsv_sha256": "8422782565136f49fa2066b05b9c08bde0a82323edc5f695721ed09df33e120f",
         "zooms": {
           "0": {
             "tiles": 1,
-            "bytes": 12631,
+            "bytes": 18144,
             "x_min": 0,
             "x_max": 0,
             "y_min": 0,
             "y_max": 0,
-            "max_tile_bytes": 12631
+            "max_tile_bytes": 18144
           },
           "1": {
             "tiles": 1,
-            "bytes": 19650,
+            "bytes": 27934,
             "x_min": 1,
             "x_max": 1,
             "y_min": 1,
             "y_max": 1,
-            "max_tile_bytes": 19650
+            "max_tile_bytes": 27934
           },
           "2": {
             "tiles": 1,
-            "bytes": 28629,
+            "bytes": 38469,
             "x_min": 3,
             "x_max": 3,
             "y_min": 2,
             "y_max": 2,
-            "max_tile_bytes": 28629
+            "max_tile_bytes": 38469
           },
           "3": {
             "tiles": 3,
-            "bytes": 48638,
+            "bytes": 61276,
             "x_min": 6,
             "x_max": 7,
             "y_min": 4,
             "y_max": 5,
-            "max_tile_bytes": 32873
+            "max_tile_bytes": 44120
           },
           "4": {
             "tiles": 8,
-            "bytes": 84624,
+            "bytes": 104051,
             "x_min": 12,
             "x_max": 15,
             "y_min": 8,
             "y_max": 10,
-            "max_tile_bytes": 46562
+            "max_tile_bytes": 58307
           },
           "5": {
             "tiles": 19,
-            "bytes": 159258,
+            "bytes": 191503,
             "x_min": 24,
             "x_max": 30,
             "y_min": 16,
             "y_max": 20,
-            "max_tile_bytes": 28179
+            "max_tile_bytes": 34320
           },
           "6": {
-            "tiles": 50,
-            "bytes": 269983,
+            "tiles": 48,
+            "bytes": 322780,
             "x_min": 49,
             "x_max": 61,
             "y_min": 33,
             "y_max": 40,
-            "max_tile_bytes": 35248
+            "max_tile_bytes": 42403
           },
           "7": {
-            "tiles": 150,
-            "bytes": 456321,
+            "tiles": 147,
+            "bytes": 548398,
             "x_min": 98,
             "x_max": 123,
             "y_min": 67,
             "y_max": 81,
-            "max_tile_bytes": 37526
+            "max_tile_bytes": 37632
           },
           "8": {
-            "tiles": 506,
-            "bytes": 798157,
+            "tiles": 499,
+            "bytes": 976515,
             "x_min": 196,
             "x_max": 247,
             "y_min": 134,
             "y_max": 162,
-            "max_tile_bytes": 26678
+            "max_tile_bytes": 26898
           },
           "9": {
-            "tiles": 1860,
-            "bytes": 1450538,
+            "tiles": 1817,
+            "bytes": 1843249,
             "x_min": 393,
             "x_max": 494,
             "y_min": 269,
             "y_max": 325,
-            "max_tile_bytes": 19035
+            "max_tile_bytes": 19151
           },
           "10": {
-            "tiles": 7047,
-            "bytes": 2983236,
+            "tiles": 6859,
+            "bytes": 4054093,
             "x_min": 787,
             "x_max": 989,
             "y_min": 538,
             "y_max": 650,
-            "max_tile_bytes": 12601
+            "max_tile_bytes": 14521
           },
           "11": {
-            "tiles": 27410,
-            "bytes": 7887733,
+            "tiles": 26537,
+            "bytes": 11364055,
             "x_min": 1574,
             "x_max": 1979,
             "y_min": 1076,
             "y_max": 1301,
-            "max_tile_bytes": 8105
+            "max_tile_bytes": 9165
           },
           "12": {
-            "tiles": 107726,
-            "bytes": 33816761,
+            "tiles": 103848,
+            "bytes": 47393319,
             "x_min": 3149,
             "x_max": 3959,
             "y_min": 2152,
             "y_max": 2602,
-            "max_tile_bytes": 34122
+            "max_tile_bytes": 51495
           }
         },
         "largest_tiles": [
@@ -1524,65 +1525,60 @@
             "z": 4,
             "x": 14,
             "y": 9,
-            "bytes": 46562
+            "bytes": 58307
           },
           {
-            "z": 7,
-            "x": 108,
-            "y": 69,
-            "bytes": 37526
+            "z": 12,
+            "x": 3767,
+            "y": 2460,
+            "bytes": 51495
+          },
+          {
+            "z": 12,
+            "x": 3768,
+            "y": 2457,
+            "bytes": 44909
+          },
+          {
+            "z": 3,
+            "x": 7,
+            "y": 4,
+            "bytes": 44120
           },
           {
             "z": 6,
             "x": 58,
             "y": 38,
-            "bytes": 35248
-          },
-          {
-            "z": 12,
-            "x": 3150,
-            "y": 2187,
-            "bytes": 34122
-          },
-          {
-            "z": 12,
-            "x": 3713,
-            "y": 2563,
-            "bytes": 34011
+            "bytes": 42403
           }
         ],
         "property_types": {
-          "Actual": [
-            "Int"
+          "AREA_ALBERS_SQKM": [
+            "Double"
           ],
-          "Area_SqKm": [
-            "Double",
-            "Float",
-            "Int"
+          "ASGS_LOCI_URI_2021": [
+            "String"
           ],
-          "Australian": [
-            "Int"
+          "AUS_CODE_2021": [
+            "String"
           ],
-          "E_div_numb": [
-            "Int"
+          "AUS_NAME_2021": [
+            "String"
           ],
-          "Elect_div": [
+          "CED_CODE_2021": [
+            "String"
+          ],
+          "CED_NAME_2021": [
             "String"
           ],
           "FID": [
             "Int"
           ],
-          "Numccds": [
-            "Int"
-          ],
-          "Projected": [
-            "Int"
-          ],
-          "Sortname": [
+          "STATE_CODE_2021": [
             "String"
           ],
-          "Total_Popu": [
-            "Int"
+          "STATE_NAME_2021": [
+            "String"
           ]
         },
         "geometry_types": [
@@ -1591,14 +1587,14 @@
         "feature_ids": "none"
       },
       "archive": {
-        "file": "ELB_2021.pmtiles",
-        "bytes": 18018847,
-        "sha256": "82fcb8b3e1f4d173d95c6fb1b9a3c008cc476cd682d2c77feeb748fcf5d45360",
+        "file": "CED_2021.pmtiles",
+        "bytes": 21149969,
+        "sha256": "1dab72a627511da8f289672631fa0434f991e9db78222e5d102fbca0589658be",
         "format": "pmtiles",
         "tile_compression": "gzip",
-        "addressed_tiles": 144782,
-        "tile_entries": 19664,
-        "unique_tiles": 15586
+        "addressed_tiles": 139788,
+        "tile_entries": 20093,
+        "unique_tiles": 16167
       }
     },
     "POA_2021": {

@@ -50,4 +50,6 @@ CMD ["--config", "/config/martin.yaml"]
 
 # --- server + bundled archives (default) ------------------------------------
 FROM slim AS full
+LABEL org.opencontainers.image.licenses="Apache-2.0 AND CC-BY-4.0"
+COPY --link LICENSE DATA_LICENSES.md /licenses/
 COPY --link --from=data /data/ /data/

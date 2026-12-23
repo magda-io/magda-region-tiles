@@ -19,7 +19,7 @@ sources:
   SA3_2021: /data/SA3_2021.pmtiles
   SA4_2021: /data/SA4_2021.pmtiles
   LGA_2023: /data/LGA_2023.pmtiles
-  ELB_2021: /data/ELB_2021.pmtiles
+  CED_2021: /data/CED_2021.pmtiles
   POA_2021: /data/POA_2021.pmtiles
 
 # -- (string) `Cache-Control` header of tile responses.
@@ -161,7 +161,7 @@ podAnnotations: {}
 
 # -- (object) Resources of the Martin container. Measured on the bundled tiles (see bench/RESULTS.md):
 # idle ~20 MiB anonymous memory, up to ~50 MiB under load; about 0.05-0.1 ms of CPU per tile.
-# The kernel page cache of the archives (up to their 324 MB total) is charged to the pod but is reclaimable.
+# The kernel page cache of the archives (up to their 327 MB total) is charged to the pod but is reclaimable.
 resources:
   requests:
     cpu: 25m
