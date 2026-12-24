@@ -2,10 +2,10 @@
 
 This repository has two kinds of release, each with its own version:
 
-| Release | Tag | Contains | When |
-| --- | --- | --- | --- |
-| Service | `v1.0.0` | Docker images and the Helm chart, on ghcr.io | Any change to the service, chart or bundled data |
-| Tile data | `data-v1.0.0` | The PMTiles archives, as GitHub release files | Only when the boundaries change |
+| Release   | Tag           | Contains                                      | When                                             |
+| --------- | ------------- | --------------------------------------------- | ------------------------------------------------ |
+| Service   | `v1.0.0`      | Docker images and the Helm chart, on ghcr.io  | Any change to the service, chart or bundled data |
+| Tile data | `data-v1.0.0` | The PMTiles archives, as GitHub release files | Only when the boundaries change                  |
 
 The archives aren't in Git. The image build downloads them from the data release and checks them against [data/SHA256SUMS](../../data/SHA256SUMS), so new data must be released before a service release that uses it.
 
@@ -31,6 +31,7 @@ Region IDs and boundaries must match MAGDA's region index. Plan the change toget
 2. **Describe the layer** in [config/tilesets.json](../../config/tilesets.json) and raise `dataVersion`. Update DATA_LICENSES.md too.
 
    Give a new vintage a new source ID (`LGA_2025`, not `LGA_2023` with new content): tile URLs have no version, so browsers may still have the old tiles. If a source ID changes, also change it in `config/martin.yaml`, `deploy/magda-region-tiles/values.yaml`, `README.md.gotmpl` and `tests/integration/test_http.py`.
+
 3. **Build the data.** Push the branch, then run the "Build tile data" workflow on it. It puts the files in a **draft** release `data-v<dataVersion>`. If that version is already published, the workflow only checks that the build gives the same tiles.
 4. **Review and publish the draft.** Look at the counts in `manifest.json`, then publish the release. Don't replace files in a published data release: released images were built from them. Raise the version instead.
 5. **Use the new data** in the branch:
@@ -40,6 +41,7 @@ Region IDs and boundaries must match MAGDA's region index. Plan the change toget
    ```
 
    Set `DATA_VERSION` in the [Dockerfile](../../Dockerfile), update the hashes in `tests/fixtures/sample-tiles.json` for the changed layers, commit and push. CI then builds the image with the new data and checks every tile. Merge, and [release the service](#release-the-service).
+
 6. **Update the region index**, if a layer was added or its boundaries changed:
    - Release the layer's `.ndjson` in `magda-regions`. It's in the workflow run's `region-files` artifact, kept for 14 days.
    - In MAGDA, update `regionSources` and the region index version in `common.conf`, `regionMapping.json`, and `gateway.regionTiles.sources`.
@@ -73,12 +75,12 @@ The archives, `SHA256SUMS` and `manifest.json` are then in `build/data`, and the
 
 Measured for all eight layers on a standard GitHub runner (4 CPUs, 16 GB), which is free for public repositories:
 
-| | |
-| --- | --- |
-| Time | 10–13 minutes, about the same on an Apple silicon Mac. The slowest layer, `SA1_2021`, takes about 1.5 minutes |
-| Memory | about 1.5 GB |
-| Disk | about 9 GB, and 1.2 million files |
-| Download | 1.1 GB from the ABS and the source release |
+|          |                                                                                                         |
+| -------- | ------------------------------------------------------------------------------------------------------- |
+| Time     | 10–17 minutes. About 12 on an Apple silicon Mac. The slowest layer, `SA1_2021`, takes about 1.5 minutes |
+| Memory   | about 1.5 GB                                                                                            |
+| Disk     | about 9 GB, and 1.2 million files                                                                       |
+| Download | 1.1 GB from the ABS and the source release                                                              |
 
 ### If a download fails
 

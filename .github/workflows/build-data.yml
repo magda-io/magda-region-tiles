@@ -2,7 +2,7 @@ name: Build tile data
 
 run-name: Build tile data on ${{ github.ref_name }}
 
-# Builds the tile archives from the ABS downloads (10-15 minutes).
+# Builds the tile archives from the ABS downloads (10-17 minutes).
 # - `dataVersion` in config/tilesets.json is already released: checks that the
 #   build gives the same tiles as data/manifest.json. Nothing is published.
 # - It isn't released yet: uploads the files to a draft `data-v<dataVersion>`
