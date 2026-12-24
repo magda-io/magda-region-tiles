@@ -8,5 +8,5 @@ home: "https://github.com/magda-io/magda-region-tiles"
 sources: ["https://github.com/magda-io/magda-region-tiles"]
 dependencies:
   - name: magda-common
-    version: "4.2.1"
+    version: "8.0.0-alpha.6"
     repository: "oci://ghcr.io/magda-io/charts"

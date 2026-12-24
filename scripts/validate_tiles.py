@@ -214,7 +214,7 @@ def load_inventory(inv_dir, layer):
     return expected
 
 
-def validate(inv_dir, path, sample_every=500, manifest=None):
+def validate(inv_dir, path, sample_every=500, manifest=None, content_only=False):
     layer, ext = os.path.splitext(os.path.basename(path))
     errors = []
     if manifest is not None:
@@ -260,6 +260,8 @@ def validate(inv_dir, path, sample_every=500, manifest=None):
         errors.append("zoom range %s-%s" % (info["min_zoom"], info["max_zoom"]))
 
     if expected is None:
+        if content_only:
+            src = dict(src, archive={})
         return validate_digest(path, layer, src, tiles, info, errors, sample_every)
 
     seen = 0
@@ -372,6 +374,12 @@ def main():
     ap.add_argument("inventory", help="inventory dir, or a manifest.json")
     ap.add_argument("archives", nargs="+")
     ap.add_argument("--report")
+    ap.add_argument(
+        "--content-only",
+        action="store_true",
+        help="with a manifest: compare the tiles, not the archive checksums "
+        "(another gzip library or metadata gives a different archive)",
+    )
     args = ap.parse_args()
     manifest = None
     if args.inventory.endswith(".json"):
@@ -379,7 +387,9 @@ def main():
             manifest = json.load(f)
     results = []
     for path in args.archives:
-        r = validate(args.inventory, path, manifest=manifest)
+        r = validate(
+            args.inventory, path, manifest=manifest, content_only=args.content_only
+        )
         results.append(r)
         print(
             "%-6s %-40s %8d/%-8d %s"

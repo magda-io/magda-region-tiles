@@ -134,37 +134,9 @@ Measured with the bundled tiles (details in [bench/RESULTS.md](./bench/RESULTS.m
 
 The archives aren't stored in Git. Each data version is a `data-v<version>` GitHub release holding the eight archives, `manifest.json` and `SHA256SUMS`; the image build downloads them and checks them against [data/SHA256SUMS](./data/SHA256SUMS).
 
-### Packing the existing tiles
+Seven layers are the original tiles of `tiles.magda.io`, repacked. `CED_2021` was generated for this repository. [scripts/build_data.sh](./scripts/build_data.sh) rebuilds all eight from the ABS downloads, and gives the same tiles byte for byte. The "Build tile data" workflow runs it on GitHub.
 
-All layers except `CED_2021` were made by [boundary-tiles](https://github.com/magda-io/boundary-tiles/tree/magda) (`config-magda.json5`, tippecanoe v2.55.0) as a static tree of uncompressed `.pbf` files. [scripts/build_archives.sh](./scripts/build_archives.sh) packs such a tree without changing any tile:
-
-```bash
-# needs python3 and pmtiles v1.31.2 (https://github.com/protomaps/go-pmtiles/releases)
-scripts/build_archives.sh /path/to/static-tiles build/release
-# or only some layers, when build/release already holds the others:
-scripts/build_archives.sh /path/to/static-tiles build/release CED_2021
-```
-
-1. `inventory.py` records every tile (coordinates, size, sha256), the counts per zoom, the property schema of a decoded sample and a digest of the whole tile set.
-2. `import_existing_tiles.py` writes each layer to an MBTiles file: gzip level 9, TMS rows (`tile_row = 2^z - 1 - y`), metadata from tippecanoe's `metadata.json` plus attribution. Every tile is checked against the inventory as it's read.
-3. `pmtiles convert` (v1.31.2) turns each MBTiles file into a PMTiles archive. It stores identical tiles once: 80% of the tiles repeat another one, mostly the inside of a large region.
-4. `validate_tiles.py` reads every tile of every archive back, converts the coordinates to XYZ, removes the gzip encoding and compares it with the inventory: no tile may be missing, extra or different.
-5. `make_manifest.py` writes `manifest.json`.
-
-To publish a new data version: update `dataVersion` in [config/tilesets.json](./config/tilesets.json), run the script, copy `manifest.json` and `SHA256SUMS` into `data/`, create the `data-v<version>` release with the archives, `manifest.json` and `SHA256SUMS`, and update `DATA_VERSION` in the Dockerfile.
-
-### Generating a layer
-
-[scripts/generate](./scripts/generate) makes a layer from an ABS GeoPackage with pinned GDAL and tippecanoe versions. It repeats the steps and options of boundary-tiles: run on `LGA_2023`, it gives the original 139,788 tiles and the original region file byte for byte. `CED_2021` was made with it:
-
-```bash
-docker build -t region-tilegen scripts/generate
-docker run --rm -v "$PWD/src:/src:ro" -v "$PWD/build/generated:/out" region-tilegen \
-  /src/ASGS_Ed3_Non_ABS_Structures_GDA2020_updated_2023.zip CED_2021_AUST_GDA2020 CED_2021 /out
-scripts/build_archives.sh build/generated/tiles build/release CED_2021
-```
-
-It also writes `regions/<LAYER>.ndjson`, the file MAGDA's region index loads from a [magda-regions](https://github.com/magda-io/magda-regions) release. The tiles and the region index must come from the same boundaries, so release both together and bump the region index version in MAGDA.
+See [docs/runbooks/release.md](./docs/runbooks/release.md) for how to build and release new data, and how to release a new version of the service.
 
 ## Development
 

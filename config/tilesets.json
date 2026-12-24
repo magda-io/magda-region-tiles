@@ -6,7 +6,7 @@
     "crs": "EPSG:3857",
     "minZoom": 0,
     "maxZoom": 12,
-    "generator": "boundary-tiles (magda branch, config-magda.json5) with tippecanoe v2.55.0"
+    "generator": "scripts/generate (the boundary-tiles steps) with GDAL 3.9.0 and tippecanoe v2.55.0"
   },
   "sources": {
     "STE_2021": {
@@ -66,7 +66,6 @@
     "CED_2021": {
       "description": "Commonwealth Electoral Divisions 2021 (ABS)",
       "boundaryVersion": "ASGS Edition 3 Non ABS Structures (updated 2023)",
-      "generator": "scripts/generate/generate_layer.sh (the boundary-tiles steps) with GDAL 3.9.0 and tippecanoe v2.55.0",
       "regionProp": "CED_NAME_2021",
       "nameProp": "CED_NAME_2021",
       "publisher": "Australian Bureau of Statistics",

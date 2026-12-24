@@ -1,6 +1,6 @@
 dependencies:
 - name: magda-common
   repository: oci://ghcr.io/magda-io/charts
-  version: 4.2.1
-digest: sha256:0af2e1992f9388fac055702aff11d8f15c2485c30e8964f0f38df3d291cdbfb3
-generated: "2026-12-23T19:24:51.908585+11:00"
+  version: 8.0.0-alpha.6
+digest: sha256:3b8578b43d57310613d6096e0dcbd1b8bcbf93515e1abc879316c7986d492982
+generated: "2026-12-24T12:16:51.522545+11:00"

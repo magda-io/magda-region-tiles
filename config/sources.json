@@ -1,0 +1,22 @@
+{
+  "files": {
+    "ASGS_2021_MAIN_STRUCTURE_GPKG_GDA2020.zip": {
+      "url": "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-3-july-2021-june-2026/access-and-downloads/digital-boundary-files/ASGS_2021_MAIN_STRUCTURE_GPKG_GDA2020.zip",
+      "sha256": "a650b2209957c89db15cee8333025e945dda417a0fd2704a9bebaabb0bb018fc"
+    },
+    "ASGS_Ed3_Non_ABS_Structures_GDA2020_updated_2023.zip": {
+      "url": "https://github.com/magda-io/magda-region-tiles/releases/download/data-source-asgs-ed3-2023/ASGS_Ed3_Non_ABS_Structures_GDA2020_updated_2023.zip",
+      "sha256": "1333e481066b2b7915bd340b058fa8149afb135a3ed722f68d862e53d87c9a6b"
+    }
+  },
+  "layers": {
+    "STE_2021": { "file": "ASGS_2021_MAIN_STRUCTURE_GPKG_GDA2020.zip", "table": "STE_2021_AUST_GDA2020" },
+    "SA1_2021": { "file": "ASGS_2021_MAIN_STRUCTURE_GPKG_GDA2020.zip", "table": "SA1_2021_AUST_GDA2020" },
+    "SA2_2021": { "file": "ASGS_2021_MAIN_STRUCTURE_GPKG_GDA2020.zip", "table": "SA2_2021_AUST_GDA2020" },
+    "SA3_2021": { "file": "ASGS_2021_MAIN_STRUCTURE_GPKG_GDA2020.zip", "table": "SA3_2021_AUST_GDA2020" },
+    "SA4_2021": { "file": "ASGS_2021_MAIN_STRUCTURE_GPKG_GDA2020.zip", "table": "SA4_2021_AUST_GDA2020" },
+    "LGA_2023": { "file": "ASGS_Ed3_Non_ABS_Structures_GDA2020_updated_2023.zip", "table": "LGA_2023_AUST_GDA2020" },
+    "CED_2021": { "file": "ASGS_Ed3_Non_ABS_Structures_GDA2020_updated_2023.zip", "table": "CED_2021_AUST_GDA2020" },
+    "POA_2021": { "file": "ASGS_Ed3_Non_ABS_Structures_GDA2020_updated_2023.zip", "table": "POA_2021_AUST_GDA2020" }
+  }
+}

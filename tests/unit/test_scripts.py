@@ -201,8 +201,14 @@ class ScriptsTest(unittest.TestCase):
             m = json.load(f)
         r = validate_tiles.validate(None, pm, manifest=m)
         self.assertTrue(r["ok"], r["errors"])
-        m["sources"][LAYER]["original"]["tiles_tsv_sha256"] = "0" * 64
+        # the same tiles in another archive: only accepted with content_only
+        m["sources"][LAYER]["archive"]["sha256"] = "0" * 64
         r = validate_tiles.validate(None, pm, manifest=m)
+        self.assertFalse(r["ok"])
+        r = validate_tiles.validate(None, pm, manifest=m, content_only=True)
+        self.assertTrue(r["ok"], r["errors"])
+        m["sources"][LAYER]["original"]["tiles_tsv_sha256"] = "0" * 64
+        r = validate_tiles.validate(None, pm, manifest=m, content_only=True)
         self.assertFalse(r["ok"])
 
 

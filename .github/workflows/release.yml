@@ -10,8 +10,8 @@ env:
 jobs:
   release-helm-chart:
     name: Release images & Helm chart
-    # `data-v*` releases only carry tile archives; they publish no image or chart.
-    if: ${{ !startsWith(github.event.release.tag_name, 'data-') }}
+    # Only `v*` releases publish an image and chart. `data-*` releases only carry files.
+    if: ${{ startsWith(github.event.release.tag_name, 'v') }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
