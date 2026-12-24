@@ -172,6 +172,59 @@ class ScriptsTest(unittest.TestCase):
         )
         self.assertEqual(validate_tiles.tileid_to_zxy(5), (2, 0, 0))
 
+    def build_archives(self, out, pmtiles_convert):
+        """Run build_archives.sh with a stand-in for the pmtiles CLI."""
+        bin_dir = os.path.join(self.tmp, "bin")
+        os.makedirs(bin_dir, exist_ok=True)
+        cli = os.path.join(bin_dir, "pmtiles")
+        with open(cli, "w") as f:
+            f.write(
+                "#!/bin/sh\n"
+                'if [ "$1" = version ]; then echo "pmtiles 1.31.2, test"; exit; fi\n'
+                + pmtiles_convert
+                + "\n"
+            )
+        os.chmod(cli, 0o755)
+        return subprocess.run(
+            [os.path.join(SCRIPTS, "build_archives.sh"), self.src, out, LAYER],
+            capture_output=True,
+            text=True,
+            check=False,
+            env=dict(os.environ, PATH=bin_dir + os.pathsep + os.environ["PATH"]),
+        )
+
+    def test_build_stops_when_a_background_job_fails(self):
+        out = os.path.join(self.tmp, "out")
+        old = [
+            os.path.join(out, "pmtiles", LAYER + ".pmtiles"),
+            os.path.join(out, "pmtiles", "SHA256SUMS"),
+            os.path.join(out, "manifest.json"),
+        ]
+        os.makedirs(os.path.join(out, "pmtiles"))
+        for path in old:
+            with open(path, "w") as f:
+                f.write("from an earlier build")
+
+        r = self.build_archives(out, "echo disk full >&2; exit 1")
+
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("failed: convert " + LAYER, r.stderr)
+        self.assertIn("disk full", r.stderr)
+        self.assertNotIn("== validate", r.stdout)
+        for path in old:
+            self.assertFalse(os.path.exists(path), path)
+
+    def test_build_stops_when_packing_fails(self):
+        out = os.path.join(self.tmp, "out")
+        # a folder where the archive should go makes the pack step fail
+        os.makedirs(os.path.join(out, "mbtiles", LAYER + ".mbtiles"))
+
+        r = self.build_archives(out, "exit 0")
+
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("failed: pack " + LAYER, r.stderr)
+        self.assertNotIn("== convert", r.stdout)
+
     @unittest.skipIf(shutil.which("pmtiles") is None, "pmtiles CLI not on PATH")
     def test_pmtiles_conversion_and_manifest(self):
         mb = self.import_layer("gzip")

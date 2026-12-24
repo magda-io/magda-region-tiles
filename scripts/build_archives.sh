@@ -28,26 +28,55 @@ if ! pmtiles version 2>/dev/null | grep -q "^pmtiles $PMTILES_VERSION,"; then
   exit 1
 fi
 
+# Run in the background with `run NAME command...`, then `wait_all`. A plain
+# `wait` returns 0 even if a job failed.
+JOBS=()
+run() {
+  local name=$1
+  shift
+  "$@" &
+  JOBS+=("$!:$name")
+}
+wait_all() {
+  local job failed=0
+  for job in "${JOBS[@]}"; do
+    if ! wait "${job%%:*}"; then
+      echo "failed: ${job#*:}" >&2
+      failed=1
+    fi
+  done
+  JOBS=()
+  return "$failed"
+}
+# Removes the old archive first, so it can't pass for a new one.
+convert() {
+  rm -f "$OUT/pmtiles/$1.pmtiles"
+  pmtiles convert "$OUT/mbtiles/$1.mbtiles" "$OUT/pmtiles/$1.pmtiles" >"$OUT/pmtiles/$1.log" 2>&1 ||
+    { tail -5 "$OUT/pmtiles/$1.log" >&2; return 1; }
+}
+
 mkdir -p "$OUT/inventory" "$OUT/mbtiles" "$OUT/pmtiles"
 
 echo "== inventory"
 python3 "$HERE/inventory.py" "$ROOT" "$OUT/inventory" --layers "${PACK// /,}"
 
 echo "== pack"
+# Written again at the end: a failed build has no manifest or checksums.
+rm -f "$OUT/manifest.json" "$OUT/pmtiles/SHA256SUMS"
 for l in $PACK; do
   attribution=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['sources'][sys.argv[2]]['attribution'])" "$TILESETS" "$l")
   description=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['sources'][sys.argv[2]]['description'])" "$TILESETS" "$l")
   version=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['dataVersion'])" "$TILESETS")
-  python3 "$HERE/import_existing_tiles.py" "$ROOT" "$OUT/inventory" "$l" "$OUT/mbtiles/$l.mbtiles" \
-    --compression gzip --attribution "$attribution" --description "$description" --version "$version" &
+  run "pack $l" python3 "$HERE/import_existing_tiles.py" "$ROOT" "$OUT/inventory" "$l" "$OUT/mbtiles/$l.mbtiles" \
+    --compression gzip --attribution "$attribution" --description "$description" --version "$version"
 done
-wait
+wait_all
 
 echo "== convert to PMTiles"
 for l in $PACK; do
-  pmtiles convert "$OUT/mbtiles/$l.mbtiles" "$OUT/pmtiles/$l.pmtiles" >"$OUT/pmtiles/$l.log" 2>&1 &
+  run "convert $l" convert "$l"
 done
-wait
+wait_all
 
 echo "== validate"
 python3 "$HERE/validate_tiles.py" "$OUT/inventory" "$OUT"/pmtiles/*.pmtiles --report "$OUT/validate-pmtiles.json"
