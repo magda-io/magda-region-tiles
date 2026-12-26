@@ -1,6 +1,6 @@
 {
   "name": "magda-region-tiles",
-  "version": "1.0.0-alpha.0",
+  "version": "1.0.0",
   "description": "Read-only region boundary vector tile service (Martin + PMTiles) for MAGDA.",
   "repository": "git@github.com:magda-io/magda-region-tiles.git",
   "author": "Jacky Jiang <t83714@gmail.com>",
