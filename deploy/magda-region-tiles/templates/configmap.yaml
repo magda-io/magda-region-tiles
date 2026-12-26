@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ printf "%s-config" (include "magda.fullname" .) | quote }}
+  labels:
+    {{- include "magda.common.labels.standard" . | nindent 4 }}
+data:
+  martin.yaml: |
+    {{- include "magda.regionTiles.martinConfig" . | nindent 4 }}

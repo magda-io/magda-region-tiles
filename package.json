@@ -1,0 +1,22 @@
+{
+  "name": "magda-region-tiles",
+  "version": "1.0.0-alpha.0",
+  "description": "Read-only region boundary vector tile service (Martin + PMTiles) for MAGDA.",
+  "repository": "git@github.com:magda-io/magda-region-tiles.git",
+  "author": "Jacky Jiang <t83714@gmail.com>",
+  "license": "Apache-2.0",
+  "private": true,
+  "scripts": {
+    "test": "python3 tests/unit/test_scripts.py",
+    "test-http": "python3 tests/integration/test_http.py",
+    "helm-docs": "docker run --rm -v \"$(pwd):/helm-docs\" -u $(id -u) jnorwood/helm-docs:v1.13.1 -t ./README.md.gotmpl -o ../../README.md",
+    "helm-lint": "helm lint deploy/magda-region-tiles && helm template deploy/magda-region-tiles -f deploy/test-deploy.yaml 1>/dev/null",
+    "update-all-charts": "helm dep up ./deploy/magda-region-tiles",
+    "add-all-chart-version-changes": "git ls-files -m | grep Chart.yaml | xargs git add && git ls-files -m | grep Chart.lock | xargs git add",
+    "add-all-helm-docs-changes": "yarn helm-docs && git ls-files -m | grep -i readme.md | xargs git add",
+    "version": "yarn update-helm-chart-version && yarn update-all-charts && yarn add-all-chart-version-changes && yarn add-all-helm-docs-changes"
+  },
+  "devDependencies": {
+    "@magda/ci-utils": "^1.0.5"
+  }
+}

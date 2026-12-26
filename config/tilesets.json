@@ -1,0 +1,85 @@
+{
+  "dataVersion": "1.0.0",
+  "tileFormat": "pmtiles",
+  "defaults": {
+    "scheme": "xyz",
+    "crs": "EPSG:3857",
+    "minZoom": 0,
+    "maxZoom": 12,
+    "generator": "scripts/generate (the boundary-tiles steps) with GDAL 3.9.0 and tippecanoe v2.55.0"
+  },
+  "sources": {
+    "STE_2021": {
+      "description": "States and Territories 2021",
+      "boundaryVersion": "ASGS Edition 3 (2021)",
+      "regionProp": "STATE_CODE_2021",
+      "nameProp": "STATE_NAME_2021",
+      "publisher": "Australian Bureau of Statistics",
+      "licence": "CC-BY-4.0",
+      "attribution": "© Australian Bureau of Statistics, ASGS Edition 3, CC BY 4.0"
+    },
+    "SA1_2021": {
+      "description": "Statistical Area Level 1 2021 (ABS)",
+      "boundaryVersion": "ASGS Edition 3 (2021)",
+      "regionProp": "SA1_CODE_2021",
+      "nameProp": "SA1_CODE_2021",
+      "publisher": "Australian Bureau of Statistics",
+      "licence": "CC-BY-4.0",
+      "attribution": "© Australian Bureau of Statistics, ASGS Edition 3, CC BY 4.0"
+    },
+    "SA2_2021": {
+      "description": "Statistical Area Level 2 2021 (ABS)",
+      "boundaryVersion": "ASGS Edition 3 (2021)",
+      "regionProp": "SA2_CODE_2021",
+      "nameProp": "SA2_NAME_2021",
+      "publisher": "Australian Bureau of Statistics",
+      "licence": "CC-BY-4.0",
+      "attribution": "© Australian Bureau of Statistics, ASGS Edition 3, CC BY 4.0"
+    },
+    "SA3_2021": {
+      "description": "Statistical Area Level 3 2021 (ABS)",
+      "boundaryVersion": "ASGS Edition 3 (2021)",
+      "regionProp": "SA3_CODE_2021",
+      "nameProp": "SA3_NAME_2021",
+      "publisher": "Australian Bureau of Statistics",
+      "licence": "CC-BY-4.0",
+      "attribution": "© Australian Bureau of Statistics, ASGS Edition 3, CC BY 4.0"
+    },
+    "SA4_2021": {
+      "description": "Statistical Area Level 4 2021 (ABS)",
+      "boundaryVersion": "ASGS Edition 3 (2021)",
+      "regionProp": "SA4_CODE_2021",
+      "nameProp": "SA4_NAME_2021",
+      "publisher": "Australian Bureau of Statistics",
+      "licence": "CC-BY-4.0",
+      "attribution": "© Australian Bureau of Statistics, ASGS Edition 3, CC BY 4.0"
+    },
+    "LGA_2023": {
+      "description": "Local Government Areas 2023",
+      "boundaryVersion": "ASGS Edition 3 Non ABS Structures (updated 2023)",
+      "regionProp": "LGA_CODE_2023",
+      "nameProp": "LGA_NAME_2023",
+      "publisher": "Australian Bureau of Statistics",
+      "licence": "CC-BY-4.0",
+      "attribution": "© Australian Bureau of Statistics, ASGS Edition 3, CC BY 4.0"
+    },
+    "CED_2021": {
+      "description": "Commonwealth Electoral Divisions 2021 (ABS)",
+      "boundaryVersion": "ASGS Edition 3 Non ABS Structures (updated 2023)",
+      "regionProp": "CED_NAME_2021",
+      "nameProp": "CED_NAME_2021",
+      "publisher": "Australian Bureau of Statistics",
+      "licence": "CC-BY-4.0",
+      "attribution": "© Australian Bureau of Statistics, ASGS Edition 3, CC BY 4.0"
+    },
+    "POA_2021": {
+      "description": "Postal Areas 2021 (ABS)",
+      "boundaryVersion": "ASGS Edition 3 Non ABS Structures (updated 2023)",
+      "regionProp": "POA_CODE_2021",
+      "nameProp": "POA_CODE_2021",
+      "publisher": "Australian Bureau of Statistics",
+      "licence": "CC-BY-4.0",
+      "attribution": "© Australian Bureau of Statistics, ASGS Edition 3, CC BY 4.0"
+    }
+  }
+}

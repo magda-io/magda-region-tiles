@@ -1,0 +1,105 @@
+name: Main CI Workflow
+
+on: push
+
+env:
+  REPO_NAME: magda-region-tiles
+  PMTILES_VERSION: 1.31.2
+
+jobs:
+  test:
+    name: Unit tests & Helm chart
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install pmtiles CLI
+        run: |
+          curl -fsSL -o /tmp/pmtiles.tgz "https://github.com/protomaps/go-pmtiles/releases/download/v${PMTILES_VERSION}/go-pmtiles_${PMTILES_VERSION}_Linux_x86_64.tar.gz"
+          sudo tar -xzf /tmp/pmtiles.tgz -C /usr/local/bin pmtiles
+          pmtiles version
+
+      - name: Unit tests
+        run: python3 tests/unit/test_scripts.py
+
+      - uses: azure/setup-helm@v4
+        with:
+          version: v3.17.3
+
+      - name: Helm lint
+        run: |
+          helm dep up deploy/${REPO_NAME}
+          helm lint deploy/${REPO_NAME}
+          helm template deploy/${REPO_NAME} -f deploy/test-deploy.yaml 1>/dev/null
+
+      - name: Check Helm Chart Document
+        run: |
+          docker run --rm -v "$(pwd):/helm-docs" -u $(id -u) jnorwood/helm-docs:v1.13.1 -t ./README.md.gotmpl -o ../../README.md
+          if git ls-files -m | grep -i readme.md; then
+            echo "Run helm-docs (v1.13.1) at the project root (yarn helm-docs) and commit the README changes."
+            exit 1
+          fi
+
+  build-test-docker:
+    name: Build, Test & Push Docker images
+    runs-on: ubuntu-latest
+    needs: test
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Login to GitHub Container Registry
+        run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
+
+      - uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-buildx-action@v3
+
+      - name: Build test image
+        run: docker buildx build --load --target full -t ${REPO_NAME}:test .
+
+      - name: Validate every bundled tile against the manifest
+        run: |
+          id=$(docker create ${REPO_NAME}:test)
+          docker cp "$id:/data" ./bundled
+          docker rm "$id"
+          python3 scripts/validate_tiles.py data/manifest.json bundled/*.pmtiles
+
+      - name: HTTP contract tests (read-only, non-root, no network)
+        run: |
+          docker run -d --name rt --network none --read-only --user 65532:65532 --cap-drop ALL ${REPO_NAME}:test
+          docker run -d --name rt-net -p 3000:3000 --read-only --user 65532:65532 --cap-drop ALL ${REPO_NAME}:test
+          for i in $(seq 1 30); do curl -fs http://127.0.0.1:3000/health && break; sleep 1; done
+          BASE_URL=http://127.0.0.1:3000 python3 tests/integration/test_http.py
+          test "$(docker inspect -f '{{.State.Running}}' rt)" = "true"
+          docker logs rt-net 2>&1 | tail -20
+
+      - name: Missing archive fails startup
+        run: |
+          printf 'on_invalid: abort\npmtiles:\n  sources:\n    STE_2021: /data/MISSING.pmtiles\n' > /tmp/bad.yaml
+          id=$(docker run -d -v /tmp/bad.yaml:/config/martin.yaml:ro ${REPO_NAME}:test)
+          sleep 5
+          state=$(docker inspect -f '{{.State.Running}} {{.State.ExitCode}}' "$id")
+          docker logs "$id" 2>&1 | tail -5
+          docker rm -f "$id" >/dev/null
+          echo "state: $state"
+          case "$state" in
+            true*|"false 0") echo "Martin should refuse to start without its archive"; exit 1 ;;
+          esac
+
+      - name: Build & push multi-arch images
+        run: |
+          REPO_OWNER=$(echo "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')
+          docker buildx build --push --platform linux/amd64,linux/arm64 --target full \
+            -t ghcr.io/${REPO_OWNER}/${REPO_NAME}:${GITHUB_SHA} .
+          docker buildx build --push --platform linux/amd64,linux/arm64 --target slim \
+            -t ghcr.io/${REPO_OWNER}/${REPO_NAME}:${GITHUB_SHA}-slim .

@@ -1,0 +1,1811 @@
+{
+  "dataVersion": "1.0.0",
+  "tileFormat": "pmtiles",
+  "generator": "boundary-tiles (magda branch, config-magda.json5) with tippecanoe v2.55.0",
+  "tools": {
+    "pmtiles": "1.31.2",
+    "import_existing_tiles": "fcea795"
+  },
+  "sources": {
+    "STE_2021": {
+      "description": "States and Territories 2021",
+      "boundaryVersion": "ASGS Edition 3 (2021)",
+      "regionProp": "STATE_CODE_2021",
+      "nameProp": "STATE_NAME_2021",
+      "publisher": "Australian Bureau of Statistics",
+      "licence": "CC-BY-4.0",
+      "attribution": "© Australian Bureau of Statistics, ASGS Edition 3, CC BY 4.0",
+      "scheme": "xyz",
+      "crs": "EPSG:3857",
+      "minZoom": 0,
+      "maxZoom": 12,
+      "mvtLayer": "STE_2021",
+      "original": {
+        "format": "static XYZ tree <z>/<x>/<y>.pbf, uncompressed MVT",
+        "tiles": 139788,
+        "tile_bytes": 60742971,
+        "allocated_bytes_on_source_disk": 577957888,
+        "tiles_tsv_sha256": "a92eb4b3f5fb14002c717b457a47e58df6297cc84cb719f94cfbce26f6cc0a9a",
+        "zooms": {
+          "0": {
+            "tiles": 1,
+            "bytes": 3033,
+            "x_min": 0,
+            "x_max": 0,
+            "y_min": 0,
+            "y_max": 0,
+            "max_tile_bytes": 3033
+          },
+          "1": {
+            "tiles": 1,
+            "bytes": 5648,
+            "x_min": 1,
+            "x_max": 1,
+            "y_min": 1,
+            "y_max": 1,
+            "max_tile_bytes": 5648
+          },
+          "2": {
+            "tiles": 1,
+            "bytes": 11452,
+            "x_min": 3,
+            "x_max": 3,
+            "y_min": 2,
+            "y_max": 2,
+            "max_tile_bytes": 11452
+          },
+          "3": {
+            "tiles": 3,
+            "bytes": 26929,
+            "x_min": 6,
+            "x_max": 7,
+            "y_min": 4,
+            "y_max": 5,
+            "max_tile_bytes": 13839
+          },
+          "4": {
+            "tiles": 8,
+            "bytes": 55585,
+            "x_min": 12,
+            "x_max": 15,
+            "y_min": 8,
+            "y_max": 10,
+            "max_tile_bytes": 18420
+          },
+          "5": {
+            "tiles": 19,
+            "bytes": 113496,
+            "x_min": 24,
+            "x_max": 30,
+            "y_min": 16,
+            "y_max": 20,
+            "max_tile_bytes": 20742
+          },
+          "6": {
+            "tiles": 48,
+            "bytes": 205908,
+            "x_min": 49,
+            "x_max": 61,
+            "y_min": 33,
+            "y_max": 40,
+            "max_tile_bytes": 26559
+          },
+          "7": {
+            "tiles": 147,
+            "bytes": 377649,
+            "x_min": 98,
+            "x_max": 123,
+            "y_min": 67,
+            "y_max": 81,
+            "max_tile_bytes": 37635
+          },
+          "8": {
+            "tiles": 499,
+            "bytes": 716419,
+            "x_min": 196,
+            "x_max": 247,
+            "y_min": 134,
+            "y_max": 162,
+            "max_tile_bytes": 26797
+          },
+          "9": {
+            "tiles": 1817,
+            "bytes": 1454262,
+            "x_min": 393,
+            "x_max": 494,
+            "y_min": 269,
+            "y_max": 325,
+            "max_tile_bytes": 19155
+          },
+          "10": {
+            "tiles": 6859,
+            "bytes": 3481422,
+            "x_min": 787,
+            "x_max": 989,
+            "y_min": 538,
+            "y_max": 650,
+            "max_tile_bytes": 12786
+          },
+          "11": {
+            "tiles": 26537,
+            "bytes": 10511631,
+            "x_min": 1574,
+            "x_max": 1979,
+            "y_min": 1076,
+            "y_max": 1301,
+            "max_tile_bytes": 8222
+          },
+          "12": {
+            "tiles": 103848,
+            "bytes": 43779537,
+            "x_min": 3149,
+            "x_max": 3959,
+            "y_min": 2152,
+            "y_max": 2602,
+            "max_tile_bytes": 50796
+          }
+        },
+        "largest_tiles": [
+          {
+            "z": 12,
+            "x": 3767,
+            "y": 2460,
+            "bytes": 50796
+          },
+          {
+            "z": 12,
+            "x": 3768,
+            "y": 2457,
+            "bytes": 42187
+          },
+          {
+            "z": 7,
+            "x": 108,
+            "y": 69,
+            "bytes": 37635
+          },
+          {
+            "z": 12,
+            "x": 3769,
+            "y": 2454,
+            "bytes": 34697
+          },
+          {
+            "z": 12,
+            "x": 3718,
+            "y": 2525,
+            "bytes": 34587
+          }
+        ],
+        "property_types": {
+          "AREA_ALBERS_SQKM": [
+            "Double"
+          ],
+          "ASGS_LOCI_URI_2021": [
+            "String"
+          ],
+          "AUS_CODE_2021": [
+            "String"
+          ],
+          "AUS_NAME_2021": [
+            "String"
+          ],
+          "CHANGE_FLAG_2021": [
+            "String"
+          ],
+          "CHANGE_LABEL_2021": [
+            "String"
+          ],
+          "FID": [
+            "Int"
+          ],
+          "STATE_CODE_2021": [
+            "String"
+          ],
+          "STATE_NAME_2021": [
+            "String"
+          ]
+        },
+        "geometry_types": [
+          "Polygon"
+        ],
+        "feature_ids": "none"
+      },
+      "archive": {
+        "file": "STE_2021.pmtiles",
+        "bytes": 14640445,
+        "sha256": "bba818e72181ca9ab632231eb0aca9acbb90a5cdaec59e65ebf5a46da54a6918",
+        "format": "pmtiles",
+        "tile_compression": "gzip",
+        "addressed_tiles": 139788,
+        "tile_entries": 13398,
+        "unique_tiles": 11010
+      }
+    },
+    "SA1_2021": {
+      "description": "Statistical Area Level 1 2021 (ABS)",
+      "boundaryVersion": "ASGS Edition 3 (2021)",
+      "regionProp": "SA1_CODE_2021",
+      "nameProp": "SA1_CODE_2021",
+      "publisher": "Australian Bureau of Statistics",
+      "licence": "CC-BY-4.0",
+      "attribution": "© Australian Bureau of Statistics, ASGS Edition 3, CC BY 4.0",
+      "scheme": "xyz",
+      "crs": "EPSG:3857",
+      "minZoom": 0,
+      "maxZoom": 12,
+      "mvtLayer": "SA1_2021",
+      "original": {
+        "format": "static XYZ tree <z>/<x>/<y>.pbf, uncompressed MVT",
+        "tiles": 139788,
+        "tile_bytes": 261949670,
+        "allocated_bytes_on_source_disk": 710889472,
+        "tiles_tsv_sha256": "2e534ee557468b3b89c32123e3e18d7a037fe967867fcf3f6b0faf216f1dfe6e",
+        "zooms": {
+          "0": {
+            "tiles": 1,
+            "bytes": 442398,
+            "x_min": 0,
+            "x_max": 0,
+            "y_min": 0,
+            "y_max": 0,
+            "max_tile_bytes": 442398
+          },
+          "1": {
+            "tiles": 1,
+            "bytes": 759858,
+            "x_min": 1,
+            "x_max": 1,
+            "y_min": 1,
+            "y_max": 1,
+            "max_tile_bytes": 759858
+          },
+          "2": {
+            "tiles": 1,
+            "bytes": 1245646,
+            "x_min": 3,
+            "x_max": 3,
+            "y_min": 2,
+            "y_max": 2,
+            "max_tile_bytes": 1245646
+          },
+          "3": {
+            "tiles": 3,
+            "bytes": 2205027,
+            "x_min": 6,
+            "x_max": 7,
+            "y_min": 4,
+            "y_max": 5,
+            "max_tile_bytes": 1822882
+          },
+          "4": {
+            "tiles": 8,
+            "bytes": 4180610,
+            "x_min": 12,
+            "x_max": 15,
+            "y_min": 8,
+            "y_max": 10,
+            "max_tile_bytes": 3304332
+          },
+          "5": {
+            "tiles": 19,
+            "bytes": 8520790,
+            "x_min": 24,
+            "x_max": 30,
+            "y_min": 16,
+            "y_max": 20,
+            "max_tile_bytes": 2501843
+          },
+          "6": {
+            "tiles": 48,
+            "bytes": 11502704,
+            "x_min": 49,
+            "x_max": 61,
+            "y_min": 33,
+            "y_max": 40,
+            "max_tile_bytes": 3023113
+          },
+          "7": {
+            "tiles": 147,
+            "bytes": 12514286,
+            "x_min": 98,
+            "x_max": 123,
+            "y_min": 67,
+            "y_max": 81,
+            "max_tile_bytes": 2386614
+          },
+          "8": {
+            "tiles": 499,
+            "bytes": 14137068,
+            "x_min": 196,
+            "x_max": 247,
+            "y_min": 134,
+            "y_max": 162,
+            "max_tile_bytes": 2048610
+          },
+          "9": {
+            "tiles": 1817,
+            "bytes": 16942111,
+            "x_min": 393,
+            "x_max": 494,
+            "y_min": 269,
+            "y_max": 325,
+            "max_tile_bytes": 1427033
+          },
+          "10": {
+            "tiles": 6859,
+            "bytes": 22675337,
+            "x_min": 787,
+            "x_max": 989,
+            "y_min": 538,
+            "y_max": 650,
+            "max_tile_bytes": 1086210
+          },
+          "11": {
+            "tiles": 26537,
+            "bytes": 39416559,
+            "x_min": 1574,
+            "x_max": 1979,
+            "y_min": 1076,
+            "y_max": 1301,
+            "max_tile_bytes": 374177
+          },
+          "12": {
+            "tiles": 103848,
+            "bytes": 127407276,
+            "x_min": 3149,
+            "x_max": 3959,
+            "y_min": 2152,
+            "y_max": 2602,
+            "max_tile_bytes": 274648
+          }
+        },
+        "largest_tiles": [
+          {
+            "z": 4,
+            "x": 14,
+            "y": 9,
+            "bytes": 3304332
+          },
+          {
+            "z": 6,
+            "x": 58,
+            "y": 38,
+            "bytes": 3023113
+          },
+          {
+            "z": 5,
+            "x": 28,
+            "y": 19,
+            "bytes": 2501843
+          },
+          {
+            "z": 7,
+            "x": 117,
+            "y": 76,
+            "bytes": 2386614
+          },
+          {
+            "z": 6,
+            "x": 57,
+            "y": 39,
+            "bytes": 2350665
+          }
+        ],
+        "property_types": {
+          "AREA_ALBERS_SQKM": [
+            "Double",
+            "Float"
+          ],
+          "ASGS_LOCI_URI_2021": [
+            "String"
+          ],
+          "AUS_CODE_2021": [
+            "String"
+          ],
+          "AUS_NAME_2021": [
+            "String"
+          ],
+          "CHANGE_FLAG_2021": [
+            "String"
+          ],
+          "CHANGE_LABEL_2021": [
+            "String"
+          ],
+          "FID": [
+            "Int"
+          ],
+          "GCCSA_CODE_2021": [
+            "String"
+          ],
+          "GCCSA_NAME_2021": [
+            "String"
+          ],
+          "SA1_CODE_2021": [
+            "String"
+          ],
+          "SA2_CODE_2021": [
+            "String"
+          ],
+          "SA2_NAME_2021": [
+            "String"
+          ],
+          "SA3_CODE_2021": [
+            "String"
+          ],
+          "SA3_NAME_2021": [
+            "String"
+          ],
+          "SA4_CODE_2021": [
+            "String"
+          ],
+          "SA4_NAME_2021": [
+            "String"
+          ],
+          "STATE_CODE_2021": [
+            "String"
+          ],
+          "STATE_NAME_2021": [
+            "String"
+          ]
+        },
+        "geometry_types": [
+          "Polygon"
+        ],
+        "feature_ids": "none"
+      },
+      "archive": {
+        "file": "SA1_2021.pmtiles",
+        "bytes": 110115227,
+        "sha256": "90a419ecfd7c8f6d0a3f2e8464dd3c8676f5fd4a3d36905c23f4fbf3bc5af6b9",
+        "format": "pmtiles",
+        "tile_compression": "gzip",
+        "addressed_tiles": 139788,
+        "tile_entries": 59487,
+        "unique_tiles": 49726
+      }
+    },
+    "SA2_2021": {
+      "description": "Statistical Area Level 2 2021 (ABS)",
+      "boundaryVersion": "ASGS Edition 3 (2021)",
+      "regionProp": "SA2_CODE_2021",
+      "nameProp": "SA2_NAME_2021",
+      "publisher": "Australian Bureau of Statistics",
+      "licence": "CC-BY-4.0",
+      "attribution": "© Australian Bureau of Statistics, ASGS Edition 3, CC BY 4.0",
+      "scheme": "xyz",
+      "crs": "EPSG:3857",
+      "minZoom": 0,
+      "maxZoom": 12,
+      "mvtLayer": "SA2_2021",
+      "original": {
+        "format": "static XYZ tree <z>/<x>/<y>.pbf, uncompressed MVT",
+        "tiles": 139788,
+        "tile_bytes": 127756686,
+        "allocated_bytes_on_source_disk": 595107840,
+        "tiles_tsv_sha256": "ca7458b8c70ceb99687450c4febc967ab79a2236bae98e2fd0d963353f7e0ff0",
+        "zooms": {
+          "0": {
+            "tiles": 1,
+            "bytes": 128904,
+            "x_min": 0,
+            "x_max": 0,
+            "y_min": 0,
+            "y_max": 0,
+            "max_tile_bytes": 128904
+          },
+          "1": {
+            "tiles": 1,
+            "bytes": 206925,
+            "x_min": 1,
+            "x_max": 1,
+            "y_min": 1,
+            "y_max": 1,
+            "max_tile_bytes": 206925
+          },
+          "2": {
+            "tiles": 1,
+            "bytes": 328518,
+            "x_min": 3,
+            "x_max": 3,
+            "y_min": 2,
+            "y_max": 2,
+            "max_tile_bytes": 328518
+          },
+          "3": {
+            "tiles": 3,
+            "bytes": 500236,
+            "x_min": 6,
+            "x_max": 7,
+            "y_min": 4,
+            "y_max": 5,
+            "max_tile_bytes": 403471
+          },
+          "4": {
+            "tiles": 8,
+            "bytes": 612880,
+            "x_min": 12,
+            "x_max": 15,
+            "y_min": 8,
+            "y_max": 10,
+            "max_tile_bytes": 448764
+          },
+          "5": {
+            "tiles": 19,
+            "bytes": 814795,
+            "x_min": 24,
+            "x_max": 30,
+            "y_min": 16,
+            "y_max": 20,
+            "max_tile_bytes": 202208
+          },
+          "6": {
+            "tiles": 48,
+            "bytes": 1066769,
+            "x_min": 49,
+            "x_max": 61,
+            "y_min": 33,
+            "y_max": 40,
+            "max_tile_bytes": 216301
+          },
+          "7": {
+            "tiles": 147,
+            "bytes": 1506005,
+            "x_min": 98,
+            "x_max": 123,
+            "y_min": 67,
+            "y_max": 81,
+            "max_tile_bytes": 148509
+          },
+          "8": {
+            "tiles": 499,
+            "bytes": 2289494,
+            "x_min": 196,
+            "x_max": 247,
+            "y_min": 134,
+            "y_max": 162,
+            "max_tile_bytes": 118720
+          },
+          "9": {
+            "tiles": 1817,
+            "bytes": 3918037,
+            "x_min": 393,
+            "x_max": 494,
+            "y_min": 269,
+            "y_max": 325,
+            "max_tile_bytes": 87689
+          },
+          "10": {
+            "tiles": 6859,
+            "bytes": 8111396,
+            "x_min": 787,
+            "x_max": 989,
+            "y_min": 538,
+            "y_max": 650,
+            "max_tile_bytes": 68925
+          },
+          "11": {
+            "tiles": 26537,
+            "bytes": 21748637,
+            "x_min": 1574,
+            "x_max": 1979,
+            "y_min": 1076,
+            "y_max": 1301,
+            "max_tile_bytes": 28750
+          },
+          "12": {
+            "tiles": 103848,
+            "bytes": 86524090,
+            "x_min": 3149,
+            "x_max": 3959,
+            "y_min": 2152,
+            "y_max": 2602,
+            "max_tile_bytes": 64028
+          }
+        },
+        "largest_tiles": [
+          {
+            "z": 4,
+            "x": 14,
+            "y": 9,
+            "bytes": 448764
+          },
+          {
+            "z": 3,
+            "x": 7,
+            "y": 4,
+            "bytes": 403471
+          },
+          {
+            "z": 2,
+            "x": 3,
+            "y": 2,
+            "bytes": 328518
+          },
+          {
+            "z": 6,
+            "x": 58,
+            "y": 38,
+            "bytes": 216301
+          },
+          {
+            "z": 1,
+            "x": 1,
+            "y": 1,
+            "bytes": 206925
+          }
+        ],
+        "property_types": {
+          "AREA_ALBERS_SQKM": [
+            "Double",
+            "Float"
+          ],
+          "ASGS_LOCI_URI_2021": [
+            "String"
+          ],
+          "AUS_CODE_2021": [
+            "String"
+          ],
+          "AUS_NAME_2021": [
+            "String"
+          ],
+          "CHANGE_FLAG_2021": [
+            "String"
+          ],
+          "CHANGE_LABEL_2021": [
+            "String"
+          ],
+          "FID": [
+            "Int"
+          ],
+          "GCCSA_CODE_2021": [
+            "String"
+          ],
+          "GCCSA_NAME_2021": [
+            "String"
+          ],
+          "SA2_CODE_2021": [
+            "String"
+          ],
+          "SA2_NAME_2021": [
+            "String"
+          ],
+          "SA3_CODE_2021": [
+            "String"
+          ],
+          "SA3_NAME_2021": [
+            "String"
+          ],
+          "SA4_CODE_2021": [
+            "String"
+          ],
+          "SA4_NAME_2021": [
+            "String"
+          ],
+          "STATE_CODE_2021": [
+            "String"
+          ],
+          "STATE_NAME_2021": [
+            "String"
+          ]
+        },
+        "geometry_types": [
+          "Polygon"
+        ],
+        "feature_ids": "none"
+      },
+      "archive": {
+        "file": "SA2_2021.pmtiles",
+        "bytes": 46092275,
+        "sha256": "80038b4c539d5382c403699fc7f5dc4b120991f872e349cc62d456c8887626a6",
+        "format": "pmtiles",
+        "tile_compression": "gzip",
+        "addressed_tiles": 139788,
+        "tile_entries": 38944,
+        "unique_tiles": 31149
+      }
+    },
+    "SA3_2021": {
+      "description": "Statistical Area Level 3 2021 (ABS)",
+      "boundaryVersion": "ASGS Edition 3 (2021)",
+      "regionProp": "SA3_CODE_2021",
+      "nameProp": "SA3_NAME_2021",
+      "publisher": "Australian Bureau of Statistics",
+      "licence": "CC-BY-4.0",
+      "attribution": "© Australian Bureau of Statistics, ASGS Edition 3, CC BY 4.0",
+      "scheme": "xyz",
+      "crs": "EPSG:3857",
+      "minZoom": 0,
+      "maxZoom": 12,
+      "mvtLayer": "SA3_2021",
+      "original": {
+        "format": "static XYZ tree <z>/<x>/<y>.pbf, uncompressed MVT",
+        "tiles": 139788,
+        "tile_bytes": 100741185,
+        "allocated_bytes_on_source_disk": 583577600,
+        "tiles_tsv_sha256": "f8365fbea86b012f7b60615b6119a28ece51811243605d8632eff62afd015bc7",
+        "zooms": {
+          "0": {
+            "tiles": 1,
+            "bytes": 43212,
+            "x_min": 0,
+            "x_max": 0,
+            "y_min": 0,
+            "y_max": 0,
+            "max_tile_bytes": 43212
+          },
+          "1": {
+            "tiles": 1,
+            "bytes": 61062,
+            "x_min": 1,
+            "x_max": 1,
+            "y_min": 1,
+            "y_max": 1,
+            "max_tile_bytes": 61062
+          },
+          "2": {
+            "tiles": 1,
+            "bytes": 81065,
+            "x_min": 3,
+            "x_max": 3,
+            "y_min": 2,
+            "y_max": 2,
+            "max_tile_bytes": 81065
+          },
+          "3": {
+            "tiles": 3,
+            "bytes": 112243,
+            "x_min": 6,
+            "x_max": 7,
+            "y_min": 4,
+            "y_max": 5,
+            "max_tile_bytes": 84715
+          },
+          "4": {
+            "tiles": 8,
+            "bytes": 167352,
+            "x_min": 12,
+            "x_max": 15,
+            "y_min": 8,
+            "y_max": 10,
+            "max_tile_bytes": 104084
+          },
+          "5": {
+            "tiles": 19,
+            "bytes": 282037,
+            "x_min": 24,
+            "x_max": 30,
+            "y_min": 16,
+            "y_max": 20,
+            "max_tile_bytes": 54957
+          },
+          "6": {
+            "tiles": 48,
+            "bytes": 449760,
+            "x_min": 49,
+            "x_max": 61,
+            "y_min": 33,
+            "y_max": 40,
+            "max_tile_bytes": 65267
+          },
+          "7": {
+            "tiles": 147,
+            "bytes": 748839,
+            "x_min": 98,
+            "x_max": 123,
+            "y_min": 67,
+            "y_max": 81,
+            "max_tile_bytes": 49768
+          },
+          "8": {
+            "tiles": 499,
+            "bytes": 1321848,
+            "x_min": 196,
+            "x_max": 247,
+            "y_min": 134,
+            "y_max": 162,
+            "max_tile_bytes": 38754
+          },
+          "9": {
+            "tiles": 1817,
+            "bytes": 2565891,
+            "x_min": 393,
+            "x_max": 494,
+            "y_min": 269,
+            "y_max": 325,
+            "max_tile_bytes": 27838
+          },
+          "10": {
+            "tiles": 6859,
+            "bytes": 5977881,
+            "x_min": 787,
+            "x_max": 989,
+            "y_min": 538,
+            "y_max": 650,
+            "max_tile_bytes": 21159
+          },
+          "11": {
+            "tiles": 26537,
+            "bytes": 17548719,
+            "x_min": 1574,
+            "x_max": 1979,
+            "y_min": 1076,
+            "y_max": 1301,
+            "max_tile_bytes": 10237
+          },
+          "12": {
+            "tiles": 103848,
+            "bytes": 71381276,
+            "x_min": 3149,
+            "x_max": 3959,
+            "y_min": 2152,
+            "y_max": 2602,
+            "max_tile_bytes": 52972
+          }
+        },
+        "largest_tiles": [
+          {
+            "z": 4,
+            "x": 14,
+            "y": 9,
+            "bytes": 104084
+          },
+          {
+            "z": 3,
+            "x": 7,
+            "y": 4,
+            "bytes": 84715
+          },
+          {
+            "z": 2,
+            "x": 3,
+            "y": 2,
+            "bytes": 81065
+          },
+          {
+            "z": 6,
+            "x": 58,
+            "y": 38,
+            "bytes": 65267
+          },
+          {
+            "z": 1,
+            "x": 1,
+            "y": 1,
+            "bytes": 61062
+          }
+        ],
+        "property_types": {
+          "AREA_ALBERS_SQKM": [
+            "Double"
+          ],
+          "ASGS_LOCI_URI_2021": [
+            "String"
+          ],
+          "AUS_CODE_2021": [
+            "String"
+          ],
+          "AUS_NAME_2021": [
+            "String"
+          ],
+          "CHANGE_FLAG_2021": [
+            "String"
+          ],
+          "CHANGE_LABEL_2021": [
+            "String"
+          ],
+          "FID": [
+            "Int"
+          ],
+          "GCCSA_CODE_2021": [
+            "String"
+          ],
+          "GCCSA_NAME_2021": [
+            "String"
+          ],
+          "SA3_CODE_2021": [
+            "String"
+          ],
+          "SA3_NAME_2021": [
+            "String"
+          ],
+          "SA4_CODE_2021": [
+            "String"
+          ],
+          "SA4_NAME_2021": [
+            "String"
+          ],
+          "STATE_CODE_2021": [
+            "String"
+          ],
+          "STATE_NAME_2021": [
+            "String"
+          ]
+        },
+        "geometry_types": [
+          "Polygon"
+        ],
+        "feature_ids": "none"
+      },
+      "archive": {
+        "file": "SA3_2021.pmtiles",
+        "bytes": 29664228,
+        "sha256": "9205cbe0e299f9daba3318d77e2f1febdc06503790c690ec5a4caa71e1ee2933",
+        "format": "pmtiles",
+        "tile_compression": "gzip",
+        "addressed_tiles": 139788,
+        "tile_entries": 27879,
+        "unique_tiles": 21984
+      }
+    },
+    "SA4_2021": {
+      "description": "Statistical Area Level 4 2021 (ABS)",
+      "boundaryVersion": "ASGS Edition 3 (2021)",
+      "regionProp": "SA4_CODE_2021",
+      "nameProp": "SA4_NAME_2021",
+      "publisher": "Australian Bureau of Statistics",
+      "licence": "CC-BY-4.0",
+      "attribution": "© Australian Bureau of Statistics, ASGS Edition 3, CC BY 4.0",
+      "scheme": "xyz",
+      "crs": "EPSG:3857",
+      "minZoom": 0,
+      "maxZoom": 12,
+      "mvtLayer": "SA4_2021",
+      "original": {
+        "format": "static XYZ tree <z>/<x>/<y>.pbf, uncompressed MVT",
+        "tiles": 139788,
+        "tile_bytes": 85716651,
+        "allocated_bytes_on_source_disk": 580657152,
+        "tiles_tsv_sha256": "826cf685b6b82895db945937d0af69af299f13d1668c60627904a6e3a5882325",
+        "zooms": {
+          "0": {
+            "tiles": 1,
+            "bytes": 16057,
+            "x_min": 0,
+            "x_max": 0,
+            "y_min": 0,
+            "y_max": 0,
+            "max_tile_bytes": 16057
+          },
+          "1": {
+            "tiles": 1,
+            "bytes": 22311,
+            "x_min": 1,
+            "x_max": 1,
+            "y_min": 1,
+            "y_max": 1,
+            "max_tile_bytes": 22311
+          },
+          "2": {
+            "tiles": 1,
+            "bytes": 31761,
+            "x_min": 3,
+            "x_max": 3,
+            "y_min": 2,
+            "y_max": 2,
+            "max_tile_bytes": 31761
+          },
+          "3": {
+            "tiles": 3,
+            "bytes": 54203,
+            "x_min": 6,
+            "x_max": 7,
+            "y_min": 4,
+            "y_max": 5,
+            "max_tile_bytes": 36800
+          },
+          "4": {
+            "tiles": 8,
+            "bytes": 96187,
+            "x_min": 12,
+            "x_max": 15,
+            "y_min": 8,
+            "y_max": 10,
+            "max_tile_bytes": 50287
+          },
+          "5": {
+            "tiles": 19,
+            "bytes": 184185,
+            "x_min": 24,
+            "x_max": 30,
+            "y_min": 16,
+            "y_max": 20,
+            "max_tile_bytes": 31295
+          },
+          "6": {
+            "tiles": 48,
+            "bytes": 316960,
+            "x_min": 49,
+            "x_max": 61,
+            "y_min": 33,
+            "y_max": 40,
+            "max_tile_bytes": 39455
+          },
+          "7": {
+            "tiles": 147,
+            "bytes": 558073,
+            "x_min": 98,
+            "x_max": 123,
+            "y_min": 67,
+            "y_max": 81,
+            "max_tile_bytes": 37736
+          },
+          "8": {
+            "tiles": 499,
+            "bytes": 1029463,
+            "x_min": 196,
+            "x_max": 247,
+            "y_min": 134,
+            "y_max": 162,
+            "max_tile_bytes": 26939
+          },
+          "9": {
+            "tiles": 1817,
+            "bytes": 2067042,
+            "x_min": 393,
+            "x_max": 494,
+            "y_min": 269,
+            "y_max": 325,
+            "max_tile_bytes": 19298
+          },
+          "10": {
+            "tiles": 6859,
+            "bytes": 4964605,
+            "x_min": 787,
+            "x_max": 989,
+            "y_min": 538,
+            "y_max": 650,
+            "max_tile_bytes": 12894
+          },
+          "11": {
+            "tiles": 26537,
+            "bytes": 14940066,
+            "x_min": 1574,
+            "x_max": 1979,
+            "y_min": 1076,
+            "y_max": 1301,
+            "max_tile_bytes": 8496
+          },
+          "12": {
+            "tiles": 103848,
+            "bytes": 61435738,
+            "x_min": 3149,
+            "x_max": 3959,
+            "y_min": 2152,
+            "y_max": 2602,
+            "max_tile_bytes": 50927
+          }
+        },
+        "largest_tiles": [
+          {
+            "z": 12,
+            "x": 3767,
+            "y": 2460,
+            "bytes": 50927
+          },
+          {
+            "z": 4,
+            "x": 14,
+            "y": 9,
+            "bytes": 50287
+          },
+          {
+            "z": 12,
+            "x": 3768,
+            "y": 2457,
+            "bytes": 43020
+          },
+          {
+            "z": 6,
+            "x": 58,
+            "y": 38,
+            "bytes": 39455
+          },
+          {
+            "z": 7,
+            "x": 108,
+            "y": 69,
+            "bytes": 37736
+          }
+        ],
+        "property_types": {
+          "AREA_ALBERS_SQKM": [
+            "Double"
+          ],
+          "ASGS_LOCI_URI_2021": [
+            "String"
+          ],
+          "AUS_CODE_2021": [
+            "String"
+          ],
+          "AUS_NAME_2021": [
+            "String"
+          ],
+          "CHANGE_FLAG_2021": [
+            "String"
+          ],
+          "CHANGE_LABEL_2021": [
+            "String"
+          ],
+          "FID": [
+            "Int"
+          ],
+          "GCCSA_CODE_2021": [
+            "String"
+          ],
+          "GCCSA_NAME_2021": [
+            "String"
+          ],
+          "SA4_CODE_2021": [
+            "String"
+          ],
+          "SA4_NAME_2021": [
+            "String"
+          ],
+          "STATE_CODE_2021": [
+            "String"
+          ],
+          "STATE_NAME_2021": [
+            "String"
+          ]
+        },
+        "geometry_types": [
+          "Polygon"
+        ],
+        "feature_ids": "none"
+      },
+      "archive": {
+        "file": "SA4_2021.pmtiles",
+        "bytes": 22399634,
+        "sha256": "325c2871bed0e6e9ac5ff2e5bc014fac354f1cac2fef6f2f1a1e047b4abaf003",
+        "format": "pmtiles",
+        "tile_compression": "gzip",
+        "addressed_tiles": 139788,
+        "tile_entries": 20226,
+        "unique_tiles": 16194
+      }
+    },
+    "LGA_2023": {
+      "description": "Local Government Areas 2023",
+      "boundaryVersion": "ASGS Edition 3 Non ABS Structures (updated 2023)",
+      "regionProp": "LGA_CODE_2023",
+      "nameProp": "LGA_NAME_2023",
+      "publisher": "Australian Bureau of Statistics",
+      "licence": "CC-BY-4.0",
+      "attribution": "© Australian Bureau of Statistics, ASGS Edition 3, CC BY 4.0",
+      "scheme": "xyz",
+      "crs": "EPSG:3857",
+      "minZoom": 0,
+      "maxZoom": 12,
+      "mvtLayer": "LGA_2023",
+      "original": {
+        "format": "static XYZ tree <z>/<x>/<y>.pbf, uncompressed MVT",
+        "tiles": 139788,
+        "tile_bytes": 79171324,
+        "allocated_bytes_on_source_disk": 584007680,
+        "tiles_tsv_sha256": "563279fc320ea4c8580224b851298a8594bde761bfa4bb08f7d299574e3b4083",
+        "zooms": {
+          "0": {
+            "tiles": 1,
+            "bytes": 74384,
+            "x_min": 0,
+            "x_max": 0,
+            "y_min": 0,
+            "y_max": 0,
+            "max_tile_bytes": 74384
+          },
+          "1": {
+            "tiles": 1,
+            "bytes": 90372,
+            "x_min": 1,
+            "x_max": 1,
+            "y_min": 1,
+            "y_max": 1,
+            "max_tile_bytes": 90372
+          },
+          "2": {
+            "tiles": 1,
+            "bytes": 112013,
+            "x_min": 3,
+            "x_max": 3,
+            "y_min": 2,
+            "y_max": 2,
+            "max_tile_bytes": 112013
+          },
+          "3": {
+            "tiles": 3,
+            "bytes": 154959,
+            "x_min": 6,
+            "x_max": 7,
+            "y_min": 4,
+            "y_max": 5,
+            "max_tile_bytes": 101696
+          },
+          "4": {
+            "tiles": 8,
+            "bytes": 222233,
+            "x_min": 12,
+            "x_max": 15,
+            "y_min": 8,
+            "y_max": 10,
+            "max_tile_bytes": 120862
+          },
+          "5": {
+            "tiles": 19,
+            "bytes": 363225,
+            "x_min": 24,
+            "x_max": 30,
+            "y_min": 16,
+            "y_max": 20,
+            "max_tile_bytes": 66929
+          },
+          "6": {
+            "tiles": 48,
+            "bytes": 557578,
+            "x_min": 49,
+            "x_max": 61,
+            "y_min": 33,
+            "y_max": 40,
+            "max_tile_bytes": 72176
+          },
+          "7": {
+            "tiles": 147,
+            "bytes": 888425,
+            "x_min": 98,
+            "x_max": 123,
+            "y_min": 67,
+            "y_max": 81,
+            "max_tile_bytes": 46921
+          },
+          "8": {
+            "tiles": 499,
+            "bytes": 1470382,
+            "x_min": 196,
+            "x_max": 247,
+            "y_min": 134,
+            "y_max": 162,
+            "max_tile_bytes": 28901
+          },
+          "9": {
+            "tiles": 1817,
+            "bytes": 2582023,
+            "x_min": 393,
+            "x_max": 494,
+            "y_min": 269,
+            "y_max": 325,
+            "max_tile_bytes": 19278
+          },
+          "10": {
+            "tiles": 6859,
+            "bytes": 5210285,
+            "x_min": 787,
+            "x_max": 989,
+            "y_min": 538,
+            "y_max": 650,
+            "max_tile_bytes": 15474
+          },
+          "11": {
+            "tiles": 26537,
+            "bytes": 13338823,
+            "x_min": 1574,
+            "x_max": 1979,
+            "y_min": 1076,
+            "y_max": 1301,
+            "max_tile_bytes": 9737
+          },
+          "12": {
+            "tiles": 103848,
+            "bytes": 54106622,
+            "x_min": 3149,
+            "x_max": 3959,
+            "y_min": 2152,
+            "y_max": 2602,
+            "max_tile_bytes": 50803
+          }
+        },
+        "largest_tiles": [
+          {
+            "z": 4,
+            "x": 14,
+            "y": 9,
+            "bytes": 120862
+          },
+          {
+            "z": 2,
+            "x": 3,
+            "y": 2,
+            "bytes": 112013
+          },
+          {
+            "z": 3,
+            "x": 7,
+            "y": 4,
+            "bytes": 101696
+          },
+          {
+            "z": 1,
+            "x": 1,
+            "y": 1,
+            "bytes": 90372
+          },
+          {
+            "z": 0,
+            "x": 0,
+            "y": 0,
+            "bytes": 74384
+          }
+        ],
+        "property_types": {
+          "AREA_ALBERS_SQKM": [
+            "Double",
+            "Float"
+          ],
+          "ASGS_LOCI_URI_2021": [
+            "String"
+          ],
+          "AUS_CODE_2021": [
+            "String"
+          ],
+          "AUS_NAME_2021": [
+            "String"
+          ],
+          "FID": [
+            "Int"
+          ],
+          "LGA_CODE_2023": [
+            "String"
+          ],
+          "LGA_NAME_2023": [
+            "String"
+          ],
+          "STATE_CODE_2021": [
+            "String"
+          ],
+          "STATE_NAME_2021": [
+            "String"
+          ]
+        },
+        "geometry_types": [
+          "Polygon"
+        ],
+        "feature_ids": "none"
+      },
+      "archive": {
+        "file": "LGA_2023.pmtiles",
+        "bytes": 34279744,
+        "sha256": "4264eeb6e40b57cd9ad820c98e17402e1c9c103dd957f3baee1ad48ad0398dce",
+        "format": "pmtiles",
+        "tile_compression": "gzip",
+        "addressed_tiles": 139788,
+        "tile_entries": 41133,
+        "unique_tiles": 32392
+      }
+    },
+    "CED_2021": {
+      "description": "Commonwealth Electoral Divisions 2021 (ABS)",
+      "boundaryVersion": "ASGS Edition 3 Non ABS Structures (updated 2023)",
+      "generator": "scripts/generate/generate_layer.sh (the boundary-tiles steps) with GDAL 3.9.0 and tippecanoe v2.55.0",
+      "regionProp": "CED_NAME_2021",
+      "nameProp": "CED_NAME_2021",
+      "publisher": "Australian Bureau of Statistics",
+      "licence": "CC-BY-4.0",
+      "attribution": "© Australian Bureau of Statistics, ASGS Edition 3, CC BY 4.0",
+      "scheme": "xyz",
+      "crs": "EPSG:3857",
+      "minZoom": 0,
+      "maxZoom": 12,
+      "mvtLayer": "CED_2021",
+      "original": {
+        "format": "static XYZ tree <z>/<x>/<y>.pbf, uncompressed MVT",
+        "tiles": 139788,
+        "tile_bytes": 66943786,
+        "allocated_bytes_on_source_disk": 580378624,
+        "tiles_tsv_sha256": "8422782565136f49fa2066b05b9c08bde0a82323edc5f695721ed09df33e120f",
+        "zooms": {
+          "0": {
+            "tiles": 1,
+            "bytes": 18144,
+            "x_min": 0,
+            "x_max": 0,
+            "y_min": 0,
+            "y_max": 0,
+            "max_tile_bytes": 18144
+          },
+          "1": {
+            "tiles": 1,
+            "bytes": 27934,
+            "x_min": 1,
+            "x_max": 1,
+            "y_min": 1,
+            "y_max": 1,
+            "max_tile_bytes": 27934
+          },
+          "2": {
+            "tiles": 1,
+            "bytes": 38469,
+            "x_min": 3,
+            "x_max": 3,
+            "y_min": 2,
+            "y_max": 2,
+            "max_tile_bytes": 38469
+          },
+          "3": {
+            "tiles": 3,
+            "bytes": 61276,
+            "x_min": 6,
+            "x_max": 7,
+            "y_min": 4,
+            "y_max": 5,
+            "max_tile_bytes": 44120
+          },
+          "4": {
+            "tiles": 8,
+            "bytes": 104051,
+            "x_min": 12,
+            "x_max": 15,
+            "y_min": 8,
+            "y_max": 10,
+            "max_tile_bytes": 58307
+          },
+          "5": {
+            "tiles": 19,
+            "bytes": 191503,
+            "x_min": 24,
+            "x_max": 30,
+            "y_min": 16,
+            "y_max": 20,
+            "max_tile_bytes": 34320
+          },
+          "6": {
+            "tiles": 48,
+            "bytes": 322780,
+            "x_min": 49,
+            "x_max": 61,
+            "y_min": 33,
+            "y_max": 40,
+            "max_tile_bytes": 42403
+          },
+          "7": {
+            "tiles": 147,
+            "bytes": 548398,
+            "x_min": 98,
+            "x_max": 123,
+            "y_min": 67,
+            "y_max": 81,
+            "max_tile_bytes": 37632
+          },
+          "8": {
+            "tiles": 499,
+            "bytes": 976515,
+            "x_min": 196,
+            "x_max": 247,
+            "y_min": 134,
+            "y_max": 162,
+            "max_tile_bytes": 26898
+          },
+          "9": {
+            "tiles": 1817,
+            "bytes": 1843249,
+            "x_min": 393,
+            "x_max": 494,
+            "y_min": 269,
+            "y_max": 325,
+            "max_tile_bytes": 19151
+          },
+          "10": {
+            "tiles": 6859,
+            "bytes": 4054093,
+            "x_min": 787,
+            "x_max": 989,
+            "y_min": 538,
+            "y_max": 650,
+            "max_tile_bytes": 14521
+          },
+          "11": {
+            "tiles": 26537,
+            "bytes": 11364055,
+            "x_min": 1574,
+            "x_max": 1979,
+            "y_min": 1076,
+            "y_max": 1301,
+            "max_tile_bytes": 9165
+          },
+          "12": {
+            "tiles": 103848,
+            "bytes": 47393319,
+            "x_min": 3149,
+            "x_max": 3959,
+            "y_min": 2152,
+            "y_max": 2602,
+            "max_tile_bytes": 51495
+          }
+        },
+        "largest_tiles": [
+          {
+            "z": 4,
+            "x": 14,
+            "y": 9,
+            "bytes": 58307
+          },
+          {
+            "z": 12,
+            "x": 3767,
+            "y": 2460,
+            "bytes": 51495
+          },
+          {
+            "z": 12,
+            "x": 3768,
+            "y": 2457,
+            "bytes": 44909
+          },
+          {
+            "z": 3,
+            "x": 7,
+            "y": 4,
+            "bytes": 44120
+          },
+          {
+            "z": 6,
+            "x": 58,
+            "y": 38,
+            "bytes": 42403
+          }
+        ],
+        "property_types": {
+          "AREA_ALBERS_SQKM": [
+            "Double"
+          ],
+          "ASGS_LOCI_URI_2021": [
+            "String"
+          ],
+          "AUS_CODE_2021": [
+            "String"
+          ],
+          "AUS_NAME_2021": [
+            "String"
+          ],
+          "CED_CODE_2021": [
+            "String"
+          ],
+          "CED_NAME_2021": [
+            "String"
+          ],
+          "FID": [
+            "Int"
+          ],
+          "STATE_CODE_2021": [
+            "String"
+          ],
+          "STATE_NAME_2021": [
+            "String"
+          ]
+        },
+        "geometry_types": [
+          "Polygon"
+        ],
+        "feature_ids": "none"
+      },
+      "archive": {
+        "file": "CED_2021.pmtiles",
+        "bytes": 21149969,
+        "sha256": "1dab72a627511da8f289672631fa0434f991e9db78222e5d102fbca0589658be",
+        "format": "pmtiles",
+        "tile_compression": "gzip",
+        "addressed_tiles": 139788,
+        "tile_entries": 20093,
+        "unique_tiles": 16167
+      }
+    },
+    "POA_2021": {
+      "description": "Postal Areas 2021 (ABS)",
+      "boundaryVersion": "ASGS Edition 3 Non ABS Structures (updated 2023)",
+      "regionProp": "POA_CODE_2021",
+      "nameProp": "POA_CODE_2021",
+      "publisher": "Australian Bureau of Statistics",
+      "licence": "CC-BY-4.0",
+      "attribution": "© Australian Bureau of Statistics, ASGS Edition 3, CC BY 4.0",
+      "scheme": "xyz",
+      "crs": "EPSG:3857",
+      "minZoom": 0,
+      "maxZoom": 12,
+      "mvtLayer": "POA_2021",
+      "original": {
+        "format": "static XYZ tree <z>/<x>/<y>.pbf, uncompressed MVT",
+        "tiles": 139788,
+        "tile_bytes": 85121855,
+        "allocated_bytes_on_source_disk": 593563648,
+        "tiles_tsv_sha256": "1e9666104aa3b183d8499e11600f003bc7a97bf7e90cf6aaaf27cd0e21002ef8",
+        "zooms": {
+          "0": {
+            "tiles": 1,
+            "bytes": 177523,
+            "x_min": 0,
+            "x_max": 0,
+            "y_min": 0,
+            "y_max": 0,
+            "max_tile_bytes": 177523
+          },
+          "1": {
+            "tiles": 1,
+            "bytes": 245082,
+            "x_min": 1,
+            "x_max": 1,
+            "y_min": 1,
+            "y_max": 1,
+            "max_tile_bytes": 245082
+          },
+          "2": {
+            "tiles": 1,
+            "bytes": 330959,
+            "x_min": 3,
+            "x_max": 3,
+            "y_min": 2,
+            "y_max": 2,
+            "max_tile_bytes": 330959
+          },
+          "3": {
+            "tiles": 3,
+            "bytes": 447872,
+            "x_min": 6,
+            "x_max": 7,
+            "y_min": 4,
+            "y_max": 5,
+            "max_tile_bytes": 347358
+          },
+          "4": {
+            "tiles": 8,
+            "bytes": 574075,
+            "x_min": 12,
+            "x_max": 15,
+            "y_min": 8,
+            "y_max": 10,
+            "max_tile_bytes": 409027
+          },
+          "5": {
+            "tiles": 19,
+            "bytes": 819924,
+            "x_min": 24,
+            "x_max": 30,
+            "y_min": 16,
+            "y_max": 20,
+            "max_tile_bytes": 214255
+          },
+          "6": {
+            "tiles": 48,
+            "bytes": 1138606,
+            "x_min": 49,
+            "x_max": 61,
+            "y_min": 33,
+            "y_max": 40,
+            "max_tile_bytes": 177189
+          },
+          "7": {
+            "tiles": 147,
+            "bytes": 1614590,
+            "x_min": 98,
+            "x_max": 123,
+            "y_min": 67,
+            "y_max": 81,
+            "max_tile_bytes": 132092
+          },
+          "8": {
+            "tiles": 499,
+            "bytes": 2386647,
+            "x_min": 196,
+            "x_max": 247,
+            "y_min": 134,
+            "y_max": 162,
+            "max_tile_bytes": 82471
+          },
+          "9": {
+            "tiles": 1817,
+            "bytes": 3714582,
+            "x_min": 393,
+            "x_max": 494,
+            "y_min": 269,
+            "y_max": 325,
+            "max_tile_bytes": 58873
+          },
+          "10": {
+            "tiles": 6859,
+            "bytes": 6340827,
+            "x_min": 787,
+            "x_max": 989,
+            "y_min": 538,
+            "y_max": 650,
+            "max_tile_bytes": 46206
+          },
+          "11": {
+            "tiles": 26537,
+            "bytes": 13484162,
+            "x_min": 1574,
+            "x_max": 1979,
+            "y_min": 1076,
+            "y_max": 1301,
+            "max_tile_bytes": 21595
+          },
+          "12": {
+            "tiles": 103848,
+            "bytes": 53847006,
+            "x_min": 3149,
+            "x_max": 3959,
+            "y_min": 2152,
+            "y_max": 2602,
+            "max_tile_bytes": 59894
+          }
+        },
+        "largest_tiles": [
+          {
+            "z": 4,
+            "x": 14,
+            "y": 9,
+            "bytes": 409027
+          },
+          {
+            "z": 3,
+            "x": 7,
+            "y": 4,
+            "bytes": 347358
+          },
+          {
+            "z": 2,
+            "x": 3,
+            "y": 2,
+            "bytes": 330959
+          },
+          {
+            "z": 1,
+            "x": 1,
+            "y": 1,
+            "bytes": 245082
+          },
+          {
+            "z": 5,
+            "x": 28,
+            "y": 19,
+            "bytes": 214255
+          }
+        ],
+        "property_types": {
+          "AREA_ALBERS_SQKM": [
+            "Double",
+            "Float"
+          ],
+          "ASGS_LOCI_URI_2021": [
+            "String"
+          ],
+          "AUS_CODE_2021": [
+            "String"
+          ],
+          "AUS_NAME_2021": [
+            "String"
+          ],
+          "FID": [
+            "Int"
+          ],
+          "POA_CODE_2021": [
+            "String"
+          ],
+          "POA_NAME_2021": [
+            "String"
+          ]
+        },
+        "geometry_types": [
+          "Polygon"
+        ],
+        "feature_ids": "none"
+      },
+      "archive": {
+        "file": "POA_2021.pmtiles",
+        "bytes": 48523342,
+        "sha256": "a03bcc23d31ba90974cdfa4774df1474a4b17025d9122d89b09e7baddeb36b1b",
+        "format": "pmtiles",
+        "tile_compression": "gzip",
+        "addressed_tiles": 139788,
+        "tile_entries": 53802,
+        "unique_tiles": 44380
+      }
+    }
+  }
+}

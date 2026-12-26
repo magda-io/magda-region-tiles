@@ -1,0 +1,170 @@
+global:
+  image: {}
+  rollingUpdate: {}
+  enablePriorityClass: false
+
+# -- (object) Tile sources served by Martin: source ID => archive path in the container.
+# The source ID is the first path segment of a tile URL (`/{sourceID}/{z}/{x}/{y}`) and the MVT layer name
+# MAGDA's region mapping expects, so keep the default IDs unchanged.
+# Paths ending in `.mbtiles` are served as MBTiles, all others as PMTiles.
+# The default image bundles the eight archives below. To serve your own archives, mount them read-only
+# with `extraVolumes` / `extraVolumeMounts` and list them here. Helm merges this map with the defaults:
+# set a default source ID to `null` to stop serving it.
+# Martin refuses to start if any listed archive is missing or can't be opened.
+# @default -- the eight bundled Australian boundary layers
+sources:
+  STE_2021: /data/STE_2021.pmtiles
+  SA1_2021: /data/SA1_2021.pmtiles
+  SA2_2021: /data/SA2_2021.pmtiles
+  SA3_2021: /data/SA3_2021.pmtiles
+  SA4_2021: /data/SA4_2021.pmtiles
+  LGA_2023: /data/LGA_2023.pmtiles
+  CED_2021: /data/CED_2021.pmtiles
+  POA_2021: /data/POA_2021.pmtiles
+
+# -- (string) `Cache-Control` header of tile responses.
+# Tile URLs aren't versioned, so keep the max age bounded to let new tiles reach browsers after an upgrade.
+cacheControl: "public, max-age=86400"
+
+cache:
+  # -- (int) Martin's total in-memory cache, in MB. 0 disables the tile cache and the PMTiles directory cache
+  # (unless `pmtilesDirectorySizeMb` is set). The archives are small and memory-mapped by the kernel page cache,
+  # so the application cache only saves CPU on repeated tiles.
+  sizeMb: 0
+  # -- (int) Size of the PMTiles directory cache, in MB. Empty: Martin's default share of `sizeMb` (a quarter).
+  # @default -- 8
+  pmtilesDirectorySizeMb: 8
+
+# -- (int) Number of Martin HTTP worker threads.
+workerProcesses: 2
+
+# -- (int) Keep-alive timeout of client connections, in seconds.
+keepAliveSeconds: 75
+
+# -- (int) Seconds to finish in-flight requests after `SIGTERM`. Keep it below the pod's termination grace period.
+shutdownTimeoutSeconds: 5
+
+# -- (string) Martin's log filter (`RUST_LOG`). Martin logs a client error such as an out-of-range zoom at `error` level
+# for each request; the default hides those request-level messages but keeps startup and source errors.
+logLevel: "warn,martin::srv::tiles::content=off,actix_web_prom=error"
+
+# image setting loading order: (from higher priority to lower priority)
+# - Values.image.x
+# - Values.defaultImage.x
+# You can set `imagePullSecret` value to `false` (bool) to reset the value.
+image:
+  name: "magda-region-tiles"
+  # repository:
+  # tag:
+  # pullPolicy:
+  # imagePullSecret:
+
+defaultImage:
+  repository: ghcr.io/magda-io
+  pullPolicy: IfNotPresent
+  imagePullSecret: false
+
+nameOverride: ""
+fullnameOverride: ""
+
+# -- (int) Number of replicas. Replicas are stateless and serve identical content.
+replicas: 1
+
+priorityClassName: magda-9
+
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 65532
+  runAsGroup: 65532
+  fsGroup: 65532
+  seccompProfile:
+    type: RuntimeDefault
+
+securityContext:
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+  capabilities:
+    drop: ["ALL"]
+
+startupProbe:
+  httpGet:
+    path: /health
+    port: http
+  periodSeconds: 2
+  timeoutSeconds: 2
+  failureThreshold: 30
+
+# -- (object) Readiness probe. The default requests a real tile, so the pod is only ready when the archive can be read.
+# Change the path if you replace the default sources.
+readinessProbe:
+  httpGet:
+    path: /STE_2021/0/0/0
+    port: http
+  periodSeconds: 10
+  timeoutSeconds: 2
+  failureThreshold: 3
+
+livenessProbe:
+  httpGet:
+    path: /health
+    port: http
+  periodSeconds: 20
+  timeoutSeconds: 5
+  failureThreshold: 5
+
+# -- (list) Extra environment variables of the Martin container.
+extraEnvs: []
+
+# -- (list) Extra volumes, e.g. a read-only volume with custom archives.
+extraVolumes: []
+#  - name: custom-tiles
+#    persistentVolumeClaim:
+#      claimName: my-tiles
+#      readOnly: true
+
+# -- (list) Extra volume mounts of the Martin container.
+extraVolumeMounts: []
+#  - name: custom-tiles
+#    mountPath: /custom
+#    readOnly: true
+
+service:
+  # -- (string) Service name. MAGDA's gateway routes `/api/v0/region-tiles/` to `http://region-tiles:3000`.
+  name: region-tiles
+  type: ClusterIP
+  port: 3000
+  targetPort: 3000
+  nodePort: ""
+  labels: {}
+  annotations: {}
+  httpPortName: http
+  # ipFamilyPolicy: SingleStack
+  # ipFamilies: [IPv4]
+
+podDisruptionBudget:
+  # -- (bool) Create a PodDisruptionBudget. Useful with more than one replica.
+  enabled: false
+  minAvailable: ""
+  maxUnavailable: 1
+
+nodeSelector: {}
+
+tolerations: []
+
+affinity: {}
+
+# -- (list) Pod topology spread constraints.
+topologySpreadConstraints: []
+
+deploymentAnnotations: {}
+podAnnotations: {}
+
+# -- (object) Resources of the Martin container. Measured on the bundled tiles (see bench/RESULTS.md):
+# idle ~20 MiB anonymous memory, up to ~50 MiB under load; about 0.05-0.1 ms of CPU per tile.
+# The kernel page cache of the archives (up to their 327 MB total) is charged to the pod but is reclaimable.
+resources:
+  requests:
+    cpu: 25m
+    memory: 64Mi
+  limits:
+    memory: 256Mi

@@ -1,0 +1,72 @@
+name: Build tile data
+
+run-name: Build tile data on ${{ github.ref_name }}
+
+# Builds the tile archives from the ABS downloads (10-17 minutes).
+# - `dataVersion` in config/tilesets.json is already released: checks that the
+#   build gives the same tiles as data/manifest.json. Nothing is published.
+# - It isn't released yet: uploads the files to a draft `data-v<dataVersion>`
+#   release for a maintainer to review and publish.
+# See docs/runbooks/release.md.
+on: workflow_dispatch
+
+env:
+  PMTILES_VERSION: 1.31.2
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install pmtiles CLI
+        run: |
+          curl -fsSL -o /tmp/pmtiles.tgz "https://github.com/protomaps/go-pmtiles/releases/download/v${PMTILES_VERSION}/go-pmtiles_${PMTILES_VERSION}_Linux_x86_64.tar.gz"
+          sudo tar -xzf /tmp/pmtiles.tgz -C /usr/local/bin pmtiles
+
+      - name: Look up the data version
+        id: version
+        run: |
+          version=$(jq -r .dataVersion config/tilesets.json)
+          state=$(gh release view "data-v$version" --json isDraft -q 'if .isDraft then "draft" else "published" end' 2>/dev/null || echo none)
+          echo "data-v$version: $state"
+          echo "version=$version" >>"$GITHUB_OUTPUT"
+          echo "state=$state" >>"$GITHUB_OUTPUT"
+
+      - name: Build
+        run: |
+          scripts/build_data.sh build/data
+          df -h . | tail -1
+
+      - name: Compare with the released data
+        if: steps.version.outputs.state == 'published'
+        run: python3 scripts/validate_tiles.py --content-only data/manifest.json build/data/pmtiles/*.pmtiles
+
+      - name: Create the draft release
+        if: steps.version.outputs.state != 'published'
+        env:
+          TAG: data-v${{ steps.version.outputs.version }}
+          STATE: ${{ steps.version.outputs.state }}
+        run: |
+          if [ "$STATE" = none ]; then
+            gh release create "$TAG" --draft --latest=false --target "$GITHUB_SHA" \
+              --title "Tile data v${TAG#data-v}" --notes-file DATA_LICENSES.md
+          fi
+          gh release upload "$TAG" --clobber build/data/pmtiles/*.pmtiles \
+            build/data/pmtiles/SHA256SUMS build/data/manifest.json DATA_LICENSES.md
+
+      - name: Keep the region files for magda-regions
+        uses: actions/upload-artifact@v4
+        with:
+          name: region-files
+          path: build/data/regions/*.ndjson
+          retention-days: 14

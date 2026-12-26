@@ -1,0 +1,24 @@
+# Load generator pod for the benchmark (namespace rt-bench).
+apiVersion: v1
+kind: Pod
+metadata:
+  name: rt-k6
+  labels:
+    app: rt-k6
+spec:
+  restartPolicy: Never
+  containers:
+    - name: k6
+      image: grafana/k6:1.8.3
+      command: ["sleep", "infinity"]
+      resources:
+        requests: { cpu: 100m, memory: 256Mi }
+        limits: { cpu: "2", memory: 1Gi }
+      volumeMounts:
+        - { name: corpus, mountPath: /corpus }
+        - { name: script, mountPath: /script }
+  volumes:
+    - name: corpus
+      configMap: { name: rt-corpus }
+    - name: script
+      configMap: { name: rt-load-script }

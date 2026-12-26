@@ -1,0 +1,205 @@
+{
+ "description": "sha256 of the uncompressed tiles in the static trees the archives were packed from",
+ "tiles": [
+  {
+   "source": "CED_2021",
+   "z": 0,
+   "x": 0,
+   "y": 0,
+   "bytes": 18144,
+   "sha256": "1d46d62bf84a5aaeb363e1b9d81408efbc3f90c40505fc93be08fb2cee09c60e"
+  },
+  {
+   "source": "CED_2021",
+   "z": 4,
+   "x": 14,
+   "y": 9,
+   "bytes": 58307,
+   "sha256": "d03ef0f870aa8c3799053c97e249c09fbff9b520fd33a1fad55176be6022d524"
+  },
+  {
+   "source": "CED_2021",
+   "z": 12,
+   "x": 3595,
+   "y": 2310,
+   "bytes": 346,
+   "sha256": "0dd91aabe228b232056ad283b9ff8cda4639d23e62a62495d200a1b86b012bda"
+  },
+  {
+   "source": "LGA_2023",
+   "z": 0,
+   "x": 0,
+   "y": 0,
+   "bytes": 74384,
+   "sha256": "415c916b683fed1f13b3ffaf5e9b3ac6426529bccfd71098d1a6b07435b00dfa"
+  },
+  {
+   "source": "LGA_2023",
+   "z": 4,
+   "x": 14,
+   "y": 9,
+   "bytes": 120862,
+   "sha256": "0ba6d34784f4ff248d771abd880e62badf1f8e6b33064befe6487d206ee5f2cc"
+  },
+  {
+   "source": "LGA_2023",
+   "z": 12,
+   "x": 3588,
+   "y": 2351,
+   "bytes": 353,
+   "sha256": "2d2101ae81c4c4f48e7ff39bd3910282c3da949eebc5752f44441adb967fd1fe"
+  },
+  {
+   "source": "POA_2021",
+   "z": 0,
+   "x": 0,
+   "y": 0,
+   "bytes": 177523,
+   "sha256": "50d32a7d084d22817d5b9c7187b5e2be760b152689fee97ebf1d466fa12ea57e"
+  },
+  {
+   "source": "POA_2021",
+   "z": 4,
+   "x": 14,
+   "y": 9,
+   "bytes": 409027,
+   "sha256": "2dbda4b13b68e1c859c00225621fb1f479adce0f873d9f35b15cb4950e46de5f"
+  },
+  {
+   "source": "POA_2021",
+   "z": 12,
+   "x": 3588,
+   "y": 2351,
+   "bytes": 266,
+   "sha256": "57541cedcb63193ec20ab887c60000efb02d54e418fa4c69f7d7c99629af726f"
+  },
+  {
+   "source": "SA1_2021",
+   "z": 0,
+   "x": 0,
+   "y": 0,
+   "bytes": 442398,
+   "sha256": "113f0e1014b7bcd91a103f7a3a664ee02ed95756b077f69ddcdfa3a1eb50a872"
+  },
+  {
+   "source": "SA1_2021",
+   "z": 4,
+   "x": 14,
+   "y": 9,
+   "bytes": 3304332,
+   "sha256": "8a222f60ff25004b72e266d4dec7d5932038a8cc3e1d5eeaef45b60af744029a"
+  },
+  {
+   "source": "SA1_2021",
+   "z": 12,
+   "x": 3588,
+   "y": 2351,
+   "bytes": 814,
+   "sha256": "63c2573c6f3830366b71af454224fa8208a24ac06d06720bc9cef825f296ee87"
+  },
+  {
+   "source": "SA2_2021",
+   "z": 0,
+   "x": 0,
+   "y": 0,
+   "bytes": 128904,
+   "sha256": "05c0710d22fc2ba747408d141e202f0e2db9f961e6f6e9095bb362ae922708e5"
+  },
+  {
+   "source": "SA2_2021",
+   "z": 4,
+   "x": 14,
+   "y": 9,
+   "bytes": 448764,
+   "sha256": "78f82adff54374d79c1243b8edfb26be3caff8d91c720d1d25df093a3a01bfae"
+  },
+  {
+   "source": "SA2_2021",
+   "z": 12,
+   "x": 3588,
+   "y": 2351,
+   "bytes": 618,
+   "sha256": "ff210012e4264b289569703d24ad1e81dd4b868494d470cce756dda0bb639cab"
+  },
+  {
+   "source": "SA2_2021",
+   "z": 12,
+   "x": 3766,
+   "y": 2459,
+   "bytes": 32090,
+   "sha256": "98e18493a3a4f66ea256581ae472a6179c215c33b89cc1a0add09169d1506699"
+  },
+  {
+   "source": "SA3_2021",
+   "z": 0,
+   "x": 0,
+   "y": 0,
+   "bytes": 43212,
+   "sha256": "6c6d97f26c904d12f7f8ea3dc49756b8074dacd57342c888eea496a34f0b65e9"
+  },
+  {
+   "source": "SA3_2021",
+   "z": 4,
+   "x": 14,
+   "y": 9,
+   "bytes": 104084,
+   "sha256": "884aca18c5f257dd38edeca1d7c23f6e552db7fde07c528831fa82df7485c943"
+  },
+  {
+   "source": "SA3_2021",
+   "z": 12,
+   "x": 3588,
+   "y": 2351,
+   "bytes": 544,
+   "sha256": "2e3d063caecea1dbf6022ce8609f6a085865e50131bc0d4842d5841323b082b2"
+  },
+  {
+   "source": "SA4_2021",
+   "z": 0,
+   "x": 0,
+   "y": 0,
+   "bytes": 16057,
+   "sha256": "c79a369b02533c0e5e79b48712470321926605e05acb5a9ed74a398318e23c8d"
+  },
+  {
+   "source": "SA4_2021",
+   "z": 12,
+   "x": 3767,
+   "y": 2460,
+   "bytes": 50927,
+   "sha256": "cfda5ec8399936fbf5d46f4fc6f388762567238c89d4454381ce5f0e102ecfa7"
+  },
+  {
+   "source": "SA4_2021",
+   "z": 12,
+   "x": 3588,
+   "y": 2351,
+   "bytes": 481,
+   "sha256": "49298d5d3bb544c2c3802d37cbb31fadc1e71a1d027a32d5c61ebdd00516cfba"
+  },
+  {
+   "source": "STE_2021",
+   "z": 0,
+   "x": 0,
+   "y": 0,
+   "bytes": 3033,
+   "sha256": "a1395250cda887136288c823212b6f52ca76cc09db66dcb95b3d4b662697116b"
+  },
+  {
+   "source": "STE_2021",
+   "z": 12,
+   "x": 3767,
+   "y": 2460,
+   "bytes": 50796,
+   "sha256": "1f40eee5b19e31eff8021cdaafa48a7cfbdf749fa2520e6901b4246a04c57272"
+  },
+  {
+   "source": "STE_2021",
+   "z": 12,
+   "x": 3588,
+   "y": 2351,
+   "bytes": 345,
+   "sha256": "1d09593d7d78160a94b758fa2fedd36a023defef3af6387c7243e72701dd6d3e"
+  }
+ ]
+}
