@@ -3,7 +3,6 @@ name: magda-region-tiles
 description: A read-only vector tile service (Martin) for MAGDA region boundary
   overlays, bundled with the default Australian region tiles.
 version: "1.0.0"
-appVersion: "1.0.0-alpha.0"
 kubeVersion: ">= 1.21.0"
 home: "https://github.com/magda-io/magda-region-tiles"
 sources: [ "https://github.com/magda-io/magda-region-tiles" ]
