@@ -9,7 +9,7 @@ A small, read-only vector tile service for [MAGDA](https://github.com/magda-io/m
 - Seven of the layers are the original tiles of `tiles.magda.io`, repacked without re-tiling: every tile is byte-for-byte identical once the gzip transfer encoding is removed. The electoral divisions (`CED_2021`) are new: they come from the ABS, where `tiles.magda.io` has an AEC-sourced `ELB_2021`.
 - The code is Apache 2.0. The bundled boundaries are ABS data under CC BY 4.0: see [DATA_LICENSES.md](./DATA_LICENSES.md) for the credit to give when you share or display them.
 
-The design and the benchmark behind the choice of Martin + PMTiles are in MAGDA's [region tiles design](https://github.com/magda-io/magda/blob/next/docs/design/region-tiles-design.md) and in [bench/RESULTS.md](./bench/RESULTS.md).
+Why Martin + PMTiles was chosen is in MAGDA's [ADR 0021](https://github.com/magda-io/magda/blob/next/docs/docs/adrs/0021-deployment-local-region-tiles.md), with the full benchmark in [bench/RESULTS.md](./bench/RESULTS.md). How MAGDA uses this service is in its [region boundary architecture](https://github.com/magda-io/magda/blob/next/docs/docs/architecture/region-boundaries.md).
 
 ## Bundled region layers
 
